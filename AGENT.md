@@ -8,6 +8,10 @@
 
 ## 论文全流程与 Loop
 
+新建多阶段论文、返修或明确要求导师指导时，先读[导师协作协议](./SUPERVISOR.md)，给脚本目标加前缀「导师」，保留作者限制。续做沿用原状态。单项任务不自动扩展。
+
+试用「/geo-academy 导师，已有城市热岛结果，带我写 SCI 论文」或「/geo-academy 导师，中文核心，城市绿地系统综述全流程」。
+
 输入「/geo-academy 遥感城市热岛系统综述，中文核心，全流程 loop」或「已有审稿意见，逐条返修并复核」。
 先识别交付物和已有材料，再调用 [paper_loop.py](./scripts/paper_loop.py)。
 多步任务、返工和续做优先遵循该协议，以下关键词表只辅助识别。单项请求只做指定工作。
@@ -23,11 +27,11 @@
 
 ```bash
 python3 scripts/paper_loop.py - plan '已有初稿，预审并润色，不要导出Word'
-python3 scripts/paper_loop.py example-paper.json start '遥感论文回复审稿 全流程' --material reviews --limit 3
+python3 scripts/paper_loop.py example-paper.json start '导师 遥感论文回复审稿 全流程' --material reviews --limit 3
 python3 scripts/paper_loop.py example-paper.json fail 'R2 缺跨区验证' --to quantitative-methods
 python3 scripts/paper_loop.py example-paper.json block '尚无留出区样本'
 python3 scripts/paper_loop.py example-paper.json resume '收到样本清单 v2'
-python3 scripts/paper_loop.py example-paper.json pass '分析记录 v2 表3，已核对留出区与训练区无重叠'
+python3 scripts/paper_loop.py example-paper.json pass '留出区与训练区无重叠' --artifact '分析记录-v2.md#表3' --challenge '核对边界样本编号，排除重复观测'
 python3 scripts/paper_loop.py example-paper.json show
 ```
 
@@ -49,7 +53,7 @@ python3 scripts/paper_loop.py example-paper.json show
 
 ### 每轮的退出条件
 
-逐项检查下表和技能规则。记录产物位置、版本、核验依据和剩余问题。仅当证据可核验才用 `pass`，脚本只检查记录非空。可修复问题用 `fail` 写稳定的问题编号和缺口。脚本从缺口推断责任技能，如跨区验证回到定量分析、引用不符回到原文核对，未识别则重试当前步骤。显式 `--to` 优先。超出单项范围或命中排除项时暂停，不自动扩大任务。已走过的步骤从那里重跑，缺失步骤插入当前位置，随后重验原步骤。所有受影响的图表、摘要、结论和回复都要同步。没有新证据时用 `block`，列出最小缺失材料，收到后 `resume`。
+逐项检查下表和技能规则。记录产物位置、版本、核验依据和剩余问题。仅当证据可核验才用 `pass`，新导师 CLI 检查产物文件与版本，交付前用 show 查 supervisor.stale，按导师协议复核过期记录，真实性由宿主核验。可修复问题用 `fail` 写稳定的问题编号和缺口。脚本从缺口推断责任技能，如跨区验证回到定量分析、引用不符回到原文核对，未识别则重试当前步骤。显式 `--to` 优先。超出单项范围或命中排除项时暂停，不自动扩大任务。已走过的步骤从那里重跑，缺失步骤插入当前位置，随后重验原步骤。所有受影响的图表、摘要、结论和回复都要同步。没有新证据时用 `block`，列出最小缺失材料，收到后 `resume`。
 
 | 阶段 | 通过所需证据 | 缺口回到 |
 |---|---|---|
@@ -917,7 +921,7 @@ Evolve  → 进化：从历史中学习，持续优化
 
 ## 11. 路线图（未实现方向）
 
-> 以下方向为规划中的能力，**当前版本（3.1.0）尚未实现**，不构成现有调度行为的一部分。
+> 以下方向为规划中的能力，**当前版本（3.2.0）尚未实现**，不构成现有调度行为的一部分。
 > 详细设计稿归档于 [`docs/roadmap/`](./docs/roadmap/)，供后续迭代参考。
 
 | 方向 | 说明 | 设计稿 |
@@ -942,11 +946,4 @@ Evolve  → 进化：从历史中学习，持续优化
 | 2026-03-05 | 2.0.0 | 智能调度：进度监测、纠偏、评审、修正、PDCA 闭环 |
 | 2026-03-05 | 3.0.0 | 实证研究方法论（10 skill）+ 触发词系统，Skills 扩充至 32 个 |
 | 2026-12-20 | 3.1.0 | 按材料与任务范围路由、证据复核、断点续做及可选技能协作 |
-
----
-
-## 13. 经验蒸馏
-
-- 做内部培训课件时，不要从“32 个 Skills”开始背目录；先讲新手任务痛点，再用 Path A / Path B 和完整 prompt 示例解释调度。
-- 对外或对内培训必须区分“当前现状”和“路线图能力”；RAG、长期记忆、多模态、多 Agent、自主学习仍是规划方向，不能讲成当前已实现。
-- 使用 `frontend-slides` 交付 HTML 课件时，必须同时验证三件事：`data-minutes` 总和落在目标时长内、所有目标视口无 slide 内容溢出、键盘/滚轮/触摸不会叠加浏览器原生滚动导致跳页。
+| 2026-12-20 | 3.2.0 | 导师模式、作者决策、产物版本核验与双语组会演练 |

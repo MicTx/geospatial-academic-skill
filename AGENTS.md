@@ -7,6 +7,9 @@
 
 ## Routing and loop
 
+For new multi-stage papers and revisions, read [the supervisor protocol](./SUPERVISOR.md)
+and prefix the normalized goal with `导师`. Preserve narrow scope and existing run files.
+
 For a manuscript, revision or resumed run, follow [the paper loop](./AGENT.md#paper-loop)
 before keyword dispatch. Inspect materials, run the current skill and its rules,
 and record evidence before advancing. Respect a narrow task request.

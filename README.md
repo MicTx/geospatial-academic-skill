@@ -2,6 +2,12 @@
 
 ## 论文全流程与 Loop
 
+新建多阶段论文、返修或明确要求导师指导时，先读[导师协作协议](./SUPERVISOR.md)，给脚本目标加前缀「导师」，保留作者限制。续做沿用原状态。单项任务不自动扩展。
+
+参见[中英文组会演练](./SUPERVISOR-CASES.md)，了解如何核查跨城验证和综述纳排。
+
+试用「/geo-academy 导师，已有城市热岛结果，带我写 SCI 论文」或「/geo-academy 导师，中文核心，城市绿地系统综述全流程」。
+
 输入「/geo-academy 遥感城市热岛系统综述，中文核心，全流程 loop」或「已有审稿意见，逐条返修并复核」。
 按[论文路由与验收](./AGENT.md#paper-loop)先识别交付物和已有材料，再调用 [paper_loop.py](./scripts/paper_loop.py)。
 32 个内置技能按材料和目标调度，另有 5 个可选协作技能。查看[验收示例](./docs/paper-loop.md)。以下命令预览路线，不修改文件。
@@ -14,7 +20,7 @@ python3 scripts/paper_loop.py - plan '已有结果，写遥感论文，不做因
 
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![GitHub stars](https://img.shields.io/github/stars/MicTx/geospatial-academic-skill?style=social)](https://github.com/MicTx/geospatial-academic-skill)
-[![Version](https://img.shields.io/badge/version-3.1.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
 
 **针对地理空间领域的顶级 SCI 学术写作 Skills 与 Rules 体系**
 

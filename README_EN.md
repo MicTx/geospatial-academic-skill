@@ -2,17 +2,19 @@
 
 ## Paper routing and revision loops
 
+For a new multi-stage paper or revision, follow the [supervisor protocol](./SUPERVISOR.md). The supervisor assigns each step, challenges the evidence, and records decisions that require the author. See the [worked examples](./SUPERVISOR-CASES.md) for an English research paper and a Chinese review. Keep the original state file when resuming a project.
+
 Preview a plan without writing a state file. The [dispatcher](./AGENT.md#paper-loop) selects from 32 built-in skills and five optional helpers. The host agent checks evidence, handles missing inputs and resumes interrupted work.
 
 ```bash
-python3 scripts/paper_loop.py - plan 'Remote sensing systematic review, end-to-end'
+python3 scripts/paper_loop.py - plan 'supervisor Remote sensing systematic review, end-to-end'
 ```
 
 <div align="center">
 
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![GitHub stars](https://img.shields.io/github/stars/MicTx/geospatial-academic-skill?style=social)](https://github.com/MicTx/geospatial-academic-skill)
-[![Version](https://img.shields.io/badge/version-3.1.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
+[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
 
 **A comprehensive Skills and Rules system for top-tier SCI academic writing in the geospatial domain**
 

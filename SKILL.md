@@ -1,17 +1,17 @@
 ---
 name: geo-academy
-description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop.
+description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop, 论文导师, research supervisor.
 activation: /geo-academy
 license: CC BY-NC-SA 4.0
 metadata:
   author: Geospatial Academic Writing Team
-  version: 3.1.0
+  version: 3.2.0
   created: 2026-03-05
   last_reviewed: 2026-12-20
   review_interval_days: 90
 provenance:
   maintainer: Geospatial Academic Writing Team
-  version: 3.1.0
+  version: 3.2.0
   created: 2026-03-05
   source_references:
     - https://github.com/MicTx/geospatial-academic-skill
@@ -24,6 +24,10 @@ provenance:
 ---
 
 ## 论文全流程与 Loop
+
+新建多阶段论文、返修或明确要求导师指导时，先读[导师协作协议](./SUPERVISOR.md)，给脚本目标加前缀「导师」，保留作者限制。续做沿用原状态。单项任务不自动扩展。
+
+试用「/geo-academy 导师，已有城市热岛结果，带我写 SCI 论文」或「/geo-academy 导师，中文核心，城市绿地系统综述全流程」。
 
 输入「/geo-academy 遥感城市热岛系统综述，中文核心，全流程 loop」或「已有审稿意见，逐条返修并复核」。
 按[论文路由与验收](./AGENT.md#paper-loop)先识别交付物和已有材料，再调用 [paper_loop.py](./scripts/paper_loop.py)。
@@ -198,7 +202,7 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 
 ## 版本
 
-当前版本：3.1.0
+当前版本：3.2.0
 
 | 版本 | 更新 |
 |------|------|
@@ -206,3 +210,4 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 | 2.0 | Agent 调度系统 |
 | 3.0 | 实证研究方法论 + 触发词系统 |
 | 3.1 | 材料感知路由、可恢复的证据复核循环与可选协作技能 |
+| 3.2 | 导师协作、作者决策与过期证据复核 |
