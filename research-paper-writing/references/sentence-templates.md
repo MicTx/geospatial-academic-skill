@@ -1,0 +1,89 @@
+# Sentence-Level Templates
+
+> Extracted from `../SKILL.md`. Loaded on demand.
+
+## Part 5: Sentence-Level Templates
+
+### 5.1 Introduction Templates
+
+**For Background:**
+- "In recent years, [topic] has attracted increasing attention due to..."
+- "The past decade has witnessed significant advances in..."
+- "With the rapid development of [technology], there is growing interest in..."
+
+**For Literature Review:**
+- "Several studies have focused on..."
+- "Previous research has demonstrated that..."
+- "A number of approaches have been proposed to address..."
+
+**For Gap Identification:**
+- "Despite these advances, several challenges remain..."
+- "However, [topic] has received limited attention..."
+- "A critical gap exists in understanding..."
+
+**For Objectives:**
+- "To address this gap, this study aims to..."
+- "The primary objective of this research is to..."
+- "Specifically, this study seeks to: (1)...; (2)...; (3)..."
+
+### 5.2 Methods Templates
+
+**For Data Description:**
+- "The [data type] data were acquired from..."
+- "The dataset comprises [X] observations covering..."
+- "The spatial resolution is [X] m, with a temporal coverage of..."
+
+**For Method Description:**
+- "The method consists of three main steps:..."
+- "First, [process 1] was performed to..."
+- "Then, [process 2] was applied to..."
+- "Finally, [process 3] was conducted to..."
+
+**For Accuracy Assessment:**
+- "The accuracy of the [method/result] was evaluated using..."
+- "Performance metrics include [list metrics]..."
+- "The results show an overall accuracy of [X]% with a Kappa of [X]..."
+
+### 5.3 Results Templates
+
+**For Presenting Findings:**
+- "The results indicate that..."
+- "Analysis reveals..."
+- "It is found that..."
+- "The results demonstrate..."
+
+**For Quantifying:**
+- "...increased/decreased from [X] to [Y], representing a [Z]% change."
+- "...ranged from [X] to [Y], with a mean of [Z]."
+- "...significantly positively/negatively correlated with... (r = [X], p < 0.05)."
+
+**For Figure Reference:**
+- "As shown in Figure X,..."
+- "Figure X illustrates..."
+- "As can be seen from Figure X,..."
+
+### 5.4 Discussion Templates
+
+**For Interpretation:**
+- "This finding suggests that..."
+- "This can be attributed to..."
+- "This may be explained by..."
+
+**For Comparison:**
+- "This result is consistent with previous studies..."
+- "In agreement with [author et al., year],..."
+- "However, this differs from the findings of [author et al., year] who reported..."
+
+**For Limitations:**
+- "Several limitations should be noted."
+- "One limitation is that..."
+- "The results may be influenced by..."
+
+**For Future Directions:**
+- "Future studies should..."
+- "Further research is needed to..."
+- "Long-term monitoring is warranted to..."
+
+---
+
+
