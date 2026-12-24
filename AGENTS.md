@@ -15,13 +15,17 @@ before keyword dispatch. Inspect materials, run the current skill and its rules,
 and record evidence before advancing. Respect a narrow task request.
 The installer excludes `docs/`. Keep runtime routing rules in `AGENT.md` and
 verify installed behavior with `python3 -B scripts/test_paper_loop.py`.
+For an isolated Codex installation test, run `sh install.sh --platform codex --path <temp-dir>`.
+With auto-detection or a different platform, even `--path` can recreate
+`~/.agents/skills/geo-academy` as a secondary install. Apply targeted updates to a
+customized installation, since the installer recreates its target directory.
 
 ## What This Skill Does
 
 Geo-Academy is an academic paper writing assistance system for the geospatial
 domain (GIS, remote sensing, spatial analysis, urban planning). It targets
 publication in TOP SCI journals and top Chinese core journals. The system
-integrates 32 component skills covering literature research, paper writing,
+integrates 34 component skills covering literature research, paper writing,
 reviewer response, and empirical research methodology.
 
 ## Activation
@@ -36,7 +40,7 @@ dispatcher matches the input and routes to the appropriate component skill.
 | Paper writing | 写论文, 写综述, 写方法, 短通讯, 跨学科 |
 | Review & submission | 帮我看看, 回复审稿, 拒稿, 期刊模板, 调整格式 |
 | Literature workflow | 找文献, 筛选文献, 文献去重 |
-| Empirical research | 找科学问题, 实验设计, 获取数据, 定量分析, 因果推断, 分析结果, 提炼结论, 哲学思辨, 创新点 |
+| Empirical research | 找科学问题, 实验设计, 合成真值, 获取数据, 定量分析, 因果推断, 分析结果, 结果验收, 提炼结论, 哲学思辨, 创新点 |
 | Tools & analysis | 空间分析, 工具, 画图, 导出, 研究问题 |
 | Domain consultation | 遥感, GIS, 城市规划, 空间分析写作 |
 
@@ -45,7 +49,7 @@ dispatcher matches the input and routes to the appropriate component skill.
 - **Path A (topic-driven):** Input topic → Literature research → Framework design → Content drafting → Format adjustment
 - **Path B (material-driven):** Upload draft / reviewer comments → Analyze material → Improvement suggestions → Rewrite
 
-## Component Skills (32)
+## Component Skills (34)
 
 | Category | Skills |
 |----------|--------|
@@ -54,7 +58,7 @@ dispatcher matches the input and routes to the appropriate component skill.
 | Review | revision-letter, rejection-strategy |
 | Tools | research-question-design, journal-templates, top-journal-analysis, tools-integration, results-export |
 | Domain | remote-sensing, gis-applications, spatial-analysis, urban-planning |
-| Empirical research | scientific-question-design, experimental-design, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, conclusion-abstraction, philosophical-analysis, innovation-refinement |
+| Empirical research | scientific-question-design, experimental-design, planted-truth, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, acceptance-gate, conclusion-abstraction, philosophical-analysis, innovation-refinement |
 
 ## Journal Mode Detection
 

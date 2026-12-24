@@ -66,6 +66,8 @@ python3 scripts/paper_loop.py example-paper.json show
 | 投稿准备 | 核对当期作者指南、匿名要求、字数、图件、数据代码声明、利益冲突和作者确认项 | journal-templates，缺作者确认则暂停 |
 | 返修与拒稿 | 意见编号 → 回应 → 证据 → 修改页行，逐条核对修订稿，保留未采纳理由。转投重查匹配度和格式 | revision-letter 或 rejection-strategy |
 
+新建或实质修改定量分析时，设计阶段按 [planted-truth](./planted-truth/SKILL.md) 和 [acceptance-gate](./acceptance-gate/SKILL.md) 预设对照、留出与判据。正式分析前运行适用的合成对照，核验定量结果时查最终留出、参照独立性与正负对照。将产物和反驳检查记入当前步骤的验收记录。仅做设计时交计划，接手已有结果时区分事前证据与事后复核。明确要求单独做「合成真值」或「结果验收」时调度对应模块，返工可用 `--to planted-truth` 或 `--to acceptance-gate`，沿用范围限制和返工预算。
+
 仅对适用项验收，不适用须记理由。无法取得全文时标明证据等级，不编造 DOI、实验、结论或页行。只有主题时可先交框架与研究计划，禁止把预期写成结果。
 
 明确要求 loop 或全流程时持续执行到停止条件。单步请求不自行扩展。每次 `fail` 消耗一次全局返工额度（默认 3，范围 1–10），子技能共享预算，不递归启动新循环。连续两次相同技能、目标与缺口停止为 `stalled`，额度用完后再次失败为 `limit`。两者均交付最近可用版本与待决问题。全部验收后 `done` 仅表示本次范围完成。交付时列出已验证产物、仍存风险和状态文件路径。
@@ -99,11 +101,13 @@ python3 scripts/paper_loop.py example-paper.json show
 | **"城市规划"** | urban-planning | 城市规划咨询 |
 | **"找科学问题"** | scientific-question-design | 科学问题设计 |
 | **"实验设计"** | experimental-design | 实验设计与方法论 |
+| **"合成真值"** | planted-truth | 恢复预设真值并验证故障检测 |
 | **"获取数据"** | data-acquisition | 数据获取与处理 |
 | **"空间分析"** | gis-spatial-analysis | GIS时空分析与建模 |
 | **"定量分析"** | quantitative-methods | 定量分析方法选择 |
 | **"因果推断"** | causal-inference | 因果关系探索 |
 | **"分析结果"** | results-analysis | 结果分析范式 |
+| **"结果验收"** | acceptance-gate | 核对留出样本、独立参照和通过判据 |
 | **"提炼结论"** | conclusion-abstraction | 结论抽象与贡献 |
 | **"哲学思辨"** | philosophical-analysis | 哲学思辨与外延 |
 | **"创新点"** | innovation-refinement | 创新点凝练 |
@@ -120,7 +124,7 @@ python3 scripts/paper_loop.py example-paper.json show
 上传草稿/审稿意见 → 分析材料 → 改进建议 → 重新撰写
 ```
 
-### 32 个 Skills 概览
+### 34 个 Skills 概览
 
 | 类别 | Skills |
 |------|--------|
@@ -129,7 +133,7 @@ python3 scripts/paper_loop.py example-paper.json show
 | **审稿类** | revision-letter, rejection-strategy |
 | **工具类** | research-question-design, journal-templates, top-journal-analysis, tools-integration, results-export |
 | **领域类** | remote-sensing, gis-applications, spatial-analysis, urban-planning |
-| **实证研究类** | scientific-question-design, experimental-design, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, conclusion-abstraction, philosophical-analysis, innovation-refinement |
+| **实证研究类** | scientific-question-design, experimental-design, planted-truth, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, acceptance-gate, conclusion-abstraction, philosophical-analysis, innovation-refinement |
 
 ### 输出
 
@@ -537,12 +541,12 @@ rejection-strategy
 | 审稿类 | 2 | revision-letter, rejection-strategy |
 | 工具类 | 5 | research-question-design, journal-templates, top-journal-analysis, tools-integration, results-export |
 | 领域类 | 4 | remote-sensing, gis-applications, spatial-analysis, urban-planning |
-| 实证研究类 | 10 | scientific-question-design, experimental-design, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, conclusion-abstraction, philosophical-analysis, innovation-refinement |
-| **总计** | **32** | |
+| 实证研究类 | 12 | scientific-question-design, experimental-design, planted-truth, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, acceptance-gate, conclusion-abstraction, philosophical-analysis, innovation-refinement |
+| **总计** | **34** | |
 
 ### 9.2 Rules 配套情况
 
-所有 32 个 Skills 均已配套 rules.md，确保执行质量。
+所有 34 个 Skills 均已配套 rules.md，确保执行质量。
 
 ### 9.3 MCP 工具清单
 
@@ -947,3 +951,4 @@ Evolve  → 进化：从历史中学习，持续优化
 | 2026-03-05 | 3.0.0 | 实证研究方法论（10 skill）+ 触发词系统，Skills 扩充至 32 个 |
 | 2026-12-20 | 3.1.0 | 按材料与任务范围路由、证据复核、断点续做及可选技能协作 |
 | 2026-12-20 | 3.2.0 | 导师模式、作者决策、产物版本核验与双语组会演练 |
+| 2026-12-24 | 3.3.0 | 合成真值对照、时空留出与定量结果验收 |

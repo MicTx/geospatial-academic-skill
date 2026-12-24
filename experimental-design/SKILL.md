@@ -10,6 +10,8 @@ metadata:
 
 # Experimental Design
 
+设计新的定量分析管线时，按 [合成真值对照](../planted-truth/SKILL.md) 预设真值和故障用例。按 [定量结果验收](../acceptance-gate/SKILL.md) 在拟合前写明研究主张、留出方案、参照来源、指标和阈值。仅做设计时记录待执行的检查。
+
 This skill helps researchers design rigorous experiments following TOP SCI standards.
 
 ---

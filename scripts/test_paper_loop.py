@@ -14,7 +14,7 @@ class Routing(unittest.TestCase):
             self.assertIn(skill, p.plan(words.split('|')[0])['steps'])
             for name in ('SKILL.md', 'rules.md'):
                 self.assertTrue((p.ROOT / p.directory(skill) / name).is_file(), skill)
-        self.assertEqual(len(p.TRIGGERS), 32)
+        self.assertEqual(len(p.TRIGGERS), 34)
         self.assertIn('id="paper-loop"', (p.ROOT / 'AGENT.md').read_text())
         for entry in ('SKILL.md', 'AGENTS.md'):
             self.assertIn('AGENT.md#paper-loop', (p.ROOT / entry).read_text())
@@ -66,6 +66,29 @@ class Routing(unittest.TestCase):
                          ['literature-search-loop', 'literature-deduplication', 'literature-screening'])
         s = p.plan('回复审稿，补充空间分析并画图')
         self.assertEqual(s['steps'][:3], ['gis-spatial-analysis', 'tools-integration', 'revision-letter'])
+
+    def test_quantitative_validation_routes(self):
+        controls = 'planted-truth'
+        gate = 'acceptance-gate'
+        for goal, expected in [('导师 DEM 只做合成真值对照', controls),
+                               ('已有结果，只做结果验收', gate),
+                               ('only use planted-truth', controls),
+                               ('run an acceptance gate', gate)]:
+            with self.subTest(goal=goal):
+                state = p.plan(goal)
+                self.assertEqual(state['steps'], [expected])
+                if state['supervised']:
+                    self.assertEqual(p.brief(state)['skill'], expected)
+
+        steps = p.plan('写遥感论文全流程，合成真值对照和结果验收')['steps']
+        ordered = ['experimental-design', controls, 'quantitative-methods', 'results-analysis', gate]
+        self.assertEqual([step for step in steps if step in ordered], ordered)
+        for goal in ('写遥感论文全流程', '写遥感系统综述全流程',
+                     '写论文全流程，不做合成真值和结果验收'):
+            self.assertTrue({controls, gate}.isdisjoint(p.plan(goal)['steps']), goal)
+        review = p.plan('写系统综述，荟萃分析、合成真值和结果验收')['steps']
+        self.assertLess(review.index(controls), review.index('quantitative-methods'))
+        self.assertLess(review.index('quantitative-methods'), review.index(gate))
 
     def test_repair_from_findings(self):
         s = p.plan('预审')

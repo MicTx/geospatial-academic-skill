@@ -10,7 +10,7 @@
 
 输入「/geo-academy 遥感城市热岛系统综述，中文核心，全流程 loop」或「已有审稿意见，逐条返修并复核」。
 按[论文路由与验收](./AGENT.md#paper-loop)先识别交付物和已有材料，再调用 [paper_loop.py](./scripts/paper_loop.py)。
-32 个内置技能按材料和目标调度，另有 5 个可选协作技能。查看[验收示例](./docs/paper-loop.md)。以下命令预览路线，不修改文件。
+34 个内置技能按材料和目标调度，另有 5 个可选协作技能。查看[验收示例](./docs/paper-loop.md)。以下命令预览路线，不修改文件。
 
 ```bash
 python3 scripts/paper_loop.py - plan '已有结果，写遥感论文，不做因果推断，导出Word'
@@ -20,7 +20,7 @@ python3 scripts/paper_loop.py - plan '已有结果，写遥感论文，不做因
 
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![GitHub stars](https://img.shields.io/github/stars/MicTx/geospatial-academic-skill?style=social)](https://github.com/MicTx/geospatial-academic-skill)
-[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
 
 **针对地理空间领域的顶级 SCI 学术写作 Skills 与 Rules 体系**
 
@@ -176,6 +176,8 @@ Geospatial Academic Writing Skills 是一个专注于地理空间科学（GIS、
 [Invoke: spatial-analysis]
 ```
 
+实证任务可用「只做合成真值对照」或「只做结果验收」直接调用相应模块。
+
 ### 本地使用
 
 ```bash
@@ -230,14 +232,16 @@ geospatial-academic-skill/
 │   ├── gis-applications/          # GIS 应用
 │   ├── spatial-analysis/          # 空间分析
 │   └── urban-planning/            # 城市规划
-└── 实证研究类 (10)
+└── 实证研究类 (12)
     ├── scientific-question-design/    # 科学问题设计
     ├── experimental-design/           # 实验设计
+    ├── planted-truth/                 # 合成真值对照
     ├── data-acquisition/             # 数据获取
     ├── gis-spatial-analysis/         # GIS 时空分析
     ├── quantitative-methods/         # 定量方法
     ├── causal-inference/             # 因果推断
     ├── results-analysis/             # 结果分析
+    ├── acceptance-gate/              # 定量结果验收
     ├── conclusion-abstraction/       # 结论抽象
     ├── philosophical-analysis/       # 哲学思辨
     └── innovation-refinement/        # 创新点凝练
@@ -249,14 +253,14 @@ geospatial-academic-skill/
 
 | 指标 | 数值 |
 |------|------|
-| 总 Skill 数 | 32 个 |
+| 总 Skill 数 | 34 个 |
 | 写作类 | 5 个 |
 | 文献类 | 6 个 |
 | 工具类 | 5 个 |
 | 领域类 | 4 个 |
-| 实证研究类 | 10 个 |
+| 实证研究类 | 12 个 |
 | 审稿类 | 2 个 |
-| Rules 文档 | 32 个（全部配套） |
+| Rules 文档 | 34 个（全部配套） |
 | 覆盖论文类型 | 5 种 |
 | 期刊指南 | 10+ 个 |
 

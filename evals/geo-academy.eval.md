@@ -3,7 +3,7 @@
 The skill's loss function has two layers:
 
 - **Command checks (automated)** — guard the *repo*: trigger routing is complete,
-  every `SKILL.md` is under 500 lines, license is consistent, skill count is 32,
+  every `SKILL.md` is under 500 lines, license is consistent, skill count is 34,
   README has no phantom invokes. Run `python3 scripts/run_evals.py`.
 - **llm-judge checks (manual / agent)** — guard the *output*: since this is a
   writing-assistance suite the agent drives (no file-producing `run_pipeline.py`),
@@ -36,7 +36,7 @@ rubrics for manual application.
    standard). Verified by line-count check.
 6. **license-consistent** (command) — every `SKILL.md` declares the same license
    as the root `LICENSE` file (CC BY-NC-SA 4.0). Guards against drift back to MIT.
-7. **skill-count-32** (command) — the suite ships exactly 32 component skills
+7. **skill-count-34** (command) — the suite ships exactly 34 component skills
    (plus the root dispatcher), matching the documented count.
 8. **readme-no-phantom-invoke** (command) — README files contain no phantom
    `-research-writing` skill names; every `[Invoke: …]` resolves to a real skill.
@@ -99,7 +99,7 @@ Apply per golden case. Each criterion is PASS only if every listed condition hol
     {"id": "trigger-routing-complete", "text": "Every trigger phrase in AGENT.md maps to a named component skill", "type": "command", "cmd": "python3 -c \"import re,sys; t=open('AGENT.md',encoding='utf-8').read(); assert 'research-paper-writing' in t and 'literature-search-loop' in t and 'revision-letter' in t and 'review-paper-writing' in t\""},
     {"id": "references-dir-used", "text": "Every SKILL.md is under 500 lines (detail in references/)", "type": "command", "cmd": "python3 -c \"import glob,sys; over=[f for f in glob.glob('**/SKILL.md',recursive=True) if '.trae' not in f and len(open(f,encoding='utf-8').readlines())>500]; assert not over, f'over 500 lines: {over}'\""},
     {"id": "license-consistent", "text": "Every SKILL.md declares CC BY-NC-SA 4.0 (matches LICENSE file)", "type": "command", "cmd": "python3 -c \"import glob,os; bad=[f for f in glob.glob('**/SKILL.md',recursive=True) if '.trae' not in f and 'docs' not in f.split(os.sep) and 'license: MIT' in open(f,encoding='utf-8').read()]; assert not bad, f'MIT license drift: {bad}'\""},
-    {"id": "skill-count-32", "text": "Suite ships exactly 32 component skills", "type": "command", "cmd": "python3 -c \"import glob,os; n=len([f for f in glob.glob('**/SKILL.md',recursive=True) if '.trae' not in f and 'docs' not in f.split(os.sep) and f!='SKILL.md']); assert n==32, f'expected 32 components, got {n}'\""},
+    {"id": "skill-count-34", "text": "Suite ships exactly 34 component skills", "type": "command", "cmd": "python3 -c \"import glob,os; n=len([f for f in glob.glob('**/SKILL.md',recursive=True) if '.trae' not in f and 'docs' not in f.split(os.sep) and f!='SKILL.md']); assert n==34, f'expected 34 components, got {n}'\""},
     {"id": "readme-no-phantom-invoke", "text": "README has no phantom -research-writing skill names", "type": "command", "cmd": "python3 -c \"import re; t=open('README.md',encoding='utf-8').read()+open('README_EN.md',encoding='utf-8').read(); assert not re.search(r'-research-writing',t), 'phantom invoke names found'\""},
     {"id": "agent-md-numbering-consistent", "text": "AGENT.md subsections parent-match their section and have no dups", "type": "command", "cmd": "python3 scripts/check_agent_md.py"},
     {"id": "mode-language-match", "text": "TOP SCI -> English/novelty; Top Chinese -> Chinese/application value", "type": "llm-judge"},

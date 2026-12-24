@@ -27,11 +27,13 @@ TRIGGERS = {
     'research-question-design': '研究问题|research question',
     'scientific-question-design': '找科学问题|科学问题|选题',
     'experimental-design': '实验设计|设计[^，。；]{0,36}实验|experimental design',
+    'planted-truth': '合成真值|预埋真值|planted[ -]truth',
     'data-acquisition': '获取数据|数据获取|data acquisition',
     'gis-spatial-analysis': '空间分析|空间建模|spatial analysis',
     'quantitative-methods': '定量分析|荟萃分析|meta-analysis|统计分析|quantitative methods',
     'causal-inference': '因果推断|因果识别|causal inference',
     'results-analysis': '分析结果|结果分析|分析数据',
+    'acceptance-gate': '结果验收|验收结果|acceptance[ -]gate',
     'conclusion-abstraction': '提炼结论|写结论',
     'philosophical-analysis': '哲学思辨',
     'innovation-refinement': '创新点|创新性',
@@ -86,9 +88,9 @@ NEGATIVE = r'(?:不要|不用|不做|无需|不需要|跳过|避免|不含|暂�
 SECTION = r'(?:写|改|起草|撰写|重写)(?:论文的?)?(?:摘要|引言|方法部分|结果部分|讨论|正文|abstract|introduction)'
 LITERATURE = ('literature-search-loop', 'literature-deduplication',
               'literature-screening', 'literature-pdf')
-METHODS = ('experimental-design', 'data-acquisition', 'gis-spatial-analysis',
+METHODS = ('experimental-design', 'planted-truth', 'data-acquisition', 'gis-spatial-analysis',
            'quantitative-methods', 'causal-inference')
-INTERPRETATION = ('results-analysis', 'tools-integration', 'conclusion-abstraction')
+INTERPRETATION = ('results-analysis', 'acceptance-gate', 'tools-integration', 'conclusion-abstraction')
 ANALYSIS = METHODS + INTERPRETATION
 DELIVERY = ('journal-templates', 'results-export')
 MATERIALS = {
@@ -139,11 +141,13 @@ GUIDANCE = {
     'literature-workflow': ('对账检索、去重、筛选与证据表', '排除记录能还原最终分母吗？'),
     'literature-login': ('核对访问授权与可用馆藏', '能否通过开放版本取得原文？'),
     'experimental-design': ('冻结比较基线、划分与失败判据', '相邻像元跨集合会虚增精度吗？'),
+    'planted-truth': ('记录正式流程的真值恢复、故障触发与实跑分母', '刻意错位的栅格能通过同一套检查吗？'),
     'data-acquisition': ('给出来源、许可、时空覆盖与缺失表', '缺测是否集中在某类区域？'),
     'gis-spatial-analysis': ('核验投影、邻接定义和尺度敏感性', '换空间单元后方向会反转吗？'),
     'quantitative-methods': ('复跑基线、效应区间与留出验证', '去掉最有利的区域仍成立吗？'),
     'causal-inference': ('列出识别假设、混杂路径和安慰剂检验', '空间溢出会污染对照组吗？'),
     'results-analysis': ('将估计值和不确定性定位到输出', '异常值是否主导了效应？'),
+    'acceptance-gate': ('核对留出边界、参照独立性与逐条主张的验收记录', '留出样本曾用于调参，或与训练共享同源标签吗？'),
     'tools-integration': ('交付图件及绘图脚本、单位和图例', '统一色阶后差异还明显吗？'),
     'conclusion-abstraction': ('逐句标注证据与适用边界', '哪句话超出了采样范围？'),
     'philosophical-analysis': ('区分观测、假设与机制', '相关性被误作了机制吗？'),
@@ -231,7 +235,8 @@ def plan(goal, material='auto', limit=3):
         steps = ['scientific-question-design', *LITERATURE, 'research-question-design']
         if writer == 'review-paper-writing':
             reason = '综述检索与证据综合'
-            steps += [k for k in ('quantitative-methods', 'tools-integration') if k in hits]
+            steps += [k for k in ('planted-truth', 'quantitative-methods',
+                                  'acceptance-gate', 'tools-integration') if k in hits]
         else:
             reason = '实证研究与写作'
             if material == 'results':
@@ -240,7 +245,7 @@ def plan(goal, material='auto', limit=3):
             else:
                 steps += [k for k in METHODS if k in hits or k in
                           ('experimental-design', 'data-acquisition', 'quantitative-methods')]
-            steps += INTERPRETATION
+            steps += [k for k in INTERPRETATION if k != 'acceptance-gate' or k in hits]
         steps += ['innovation-refinement', writer, AUDIT]
     else:
         reason = '按所需技能及依赖排序'

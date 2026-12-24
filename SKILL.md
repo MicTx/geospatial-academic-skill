@@ -1,17 +1,17 @@
 ---
 name: geo-academy
-description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop, 论文导师, research supervisor.
+description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop, 论文导师, research supervisor, 合成真值, 结果验收.
 activation: /geo-academy
 license: CC BY-NC-SA 4.0
 metadata:
   author: Geospatial Academic Writing Team
-  version: 3.2.0
+  version: 3.3.0
   created: 2026-03-05
-  last_reviewed: 2026-12-20
+  last_reviewed: 2026-12-24
   review_interval_days: 90
 provenance:
   maintainer: Geospatial Academic Writing Team
-  version: 3.2.0
+  version: 3.3.0
   created: 2026-03-05
   source_references:
     - https://github.com/MicTx/geospatial-academic-skill
@@ -37,7 +37,7 @@ provenance:
 
 | 特色 | 说明 |
 |------|------|
-| 32 Skills | 覆盖论文写作全流程 |
+| 34 Skills | 覆盖论文写作全流程 |
 | TOP SCI 标准 | 符合国际顶级期刊要求 |
 | 实证研究 | 科学问题到创新点完整方法论 |
 | 智能调度 | Agent 自动选择合适的 Skill |
@@ -80,10 +80,12 @@ provenance:
 |--------|------|
 | "找科学问题" | 科学问题设计 |
 | "实验设计" | 实验设计与方法论 |
+| "合成真值" | 用预设真值和故障检验定量流程，见 [planted-truth](./planted-truth/SKILL.md) |
 | "获取数据" | 数据获取与处理 |
 | "定量分析" | 定量分析方法选择 |
 | "因果推断" | 因果关系探索 |
 | "分析结果" | 结果分析范式 |
+| "结果验收" | 核对留出、独立参照和量化判据，见 [acceptance-gate](./acceptance-gate/SKILL.md) |
 | "提炼结论" | 结论抽象与贡献 |
 | "哲学思辨" | 哲学思辨与外延 |
 | "创新点" | 创新点凝练 |
@@ -134,7 +136,7 @@ provenance:
 | **审稿类** | revision-letter, rejection-strategy |
 | **工具类** | research-question-design, journal-templates, top-journal-analysis, tools-integration, results-export |
 | **领域类** | remote-sensing, gis-applications, spatial-analysis, urban-planning |
-| **实证研究类** | scientific-question-design, experimental-design, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, conclusion-abstraction, philosophical-analysis, innovation-refinement |
+| **实证研究类** | scientific-question-design, experimental-design, planted-truth, data-acquisition, gis-spatial-analysis, quantitative-methods, causal-inference, results-analysis, acceptance-gate, conclusion-abstraction, philosophical-analysis, innovation-refinement |
 
 ---
 
@@ -163,9 +165,9 @@ geospatial-academic-skill/
 ├── 工具类 (5)   research-question-design, journal-templates, top-journal-analysis,
 │                tools-integration, results-export
 ├── 领域类 (4)   domain-skills/: remote-sensing, gis-applications, spatial-analysis, urban-planning
-└── 实证研究类 (10) scientific-question-design, experimental-design, data-acquisition,
+└── 实证研究类 (12) scientific-question-design, experimental-design, planted-truth, data-acquisition,
                   gis-spatial-analysis, quantitative-methods, causal-inference,
-                  results-analysis, conclusion-abstraction, philosophical-analysis,
+                  results-analysis, acceptance-gate, conclusion-abstraction, philosophical-analysis,
                   innovation-refinement
 ```
 
@@ -202,7 +204,7 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 
 ## 版本
 
-当前版本：3.2.0
+当前版本：3.3.0
 
 | 版本 | 更新 |
 |------|------|

@@ -4,7 +4,7 @@
 
 For a new multi-stage paper or revision, follow the [supervisor protocol](./SUPERVISOR.md). The supervisor assigns each step, challenges the evidence, and records decisions that require the author. See the [worked examples](./SUPERVISOR-CASES.md) for an English research paper and a Chinese review. Keep the original state file when resuming a project.
 
-Preview a plan without writing a state file. The [dispatcher](./AGENT.md#paper-loop) selects from 32 built-in skills and five optional helpers. The host agent checks evidence, handles missing inputs and resumes interrupted work.
+Preview a plan without writing a state file. The [dispatcher](./AGENT.md#paper-loop) selects from 34 built-in skills and five optional helpers. The host agent checks evidence, handles missing inputs and resumes interrupted work.
 
 ```bash
 python3 scripts/paper_loop.py - plan 'supervisor Remote sensing systematic review, end-to-end'
@@ -14,7 +14,7 @@ python3 scripts/paper_loop.py - plan 'supervisor Remote sensing systematic revie
 
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![GitHub stars](https://img.shields.io/github/stars/MicTx/geospatial-academic-skill?style=social)](https://github.com/MicTx/geospatial-academic-skill)
-[![Version](https://img.shields.io/badge/version-3.2.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue.svg)](https://github.com/MicTx/geospatial-academic-skill)
 
 **A comprehensive Skills and Rules system for top-tier SCI academic writing in the geospatial domain**
 
@@ -170,6 +170,8 @@ Choose the appropriate trigger word; the system automatically dispatches the mat
 [Invoke: spatial-analysis]
 ```
 
+For targeted empirical checks, request `planted-truth` or `acceptance-gate` directly.
+
 ### Local Usage
 
 ```bash
@@ -227,11 +229,13 @@ geospatial-academic-skill/
 └── Empirical research (10)
     ├── scientific-question-design/    # Scientific question design
     ├── experimental-design/           # Experimental design
+    ├── planted-truth/                 # Synthetic truth controls
     ├── data-acquisition/             # Data acquisition
     ├── gis-spatial-analysis/         # GIS spatiotemporal analysis
     ├── quantitative-methods/         # Quantitative methods
     ├── causal-inference/             # Causal inference
     ├── results-analysis/             # Results analysis
+    ├── acceptance-gate/              # Quantitative validation
     ├── conclusion-abstraction/       # Conclusion abstraction
     ├── philosophical-analysis/       # Philosophical analysis
     └── innovation-refinement/        # Innovation refinement
@@ -243,14 +247,14 @@ geospatial-academic-skill/
 
 | Metric | Value |
 |--------|-------|
-| Total Skills | 32 |
+| Total Skills | 34 |
 | Writing | 5 |
 | Literature | 6 |
 | Tools | 5 |
 | Domain-Specific | 4 |
-| Empirical Research | 10 |
+| Empirical Research | 12 |
 | Review/Revision | 2 |
-| Rules Documents | 32 (all paired) |
+| Rules Documents | 34 (all paired) |
 | Paper Types Covered | 5 |
 | Journals Guide | 10+ |
 

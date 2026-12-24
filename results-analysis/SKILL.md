@@ -10,6 +10,8 @@ metadata:
 
 # Results Analysis
 
+核验定量主张时用 [定量结果验收](../acceptance-gate/SKILL.md) 对照已定判据和实际证据。若新改动影响分析输出，按 [合成真值对照](../planted-truth/SKILL.md) 复跑受影响的用例。已有结果缺少事前证据时，注明事后核查的范围。
+
 This skill provides systematic frameworks for analyzing and presenting research results.
 
 ---
