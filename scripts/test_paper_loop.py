@@ -57,6 +57,70 @@ class Routing(unittest.TestCase):
         self.assertRaises(ValueError, p.plan, '不要写论文')
         self.assertRaises(ValueError, p.plan, '遥感，只做未知工作')
 
+    def test_writing_requests_stay_scoped(self):
+        for goal in (
+            '15步SCI写作法',
+            '已有结果，只做 15 步写作提纲，不写正文',
+            '导师，已有结果，按十五步法只做前 12 步',
+            '已有结果，按15步法，仅做提纲，不要写正文',
+            '只提炼一句话核心发现',
+            '只做研究目的—Methods—Results 对应表',
+            '只列主题句和结论句',
+            '已有结果，按十五步法列论文大纲',
+            'Supervisor, results available, prepare a 15-step paper outline',
+            '已有初稿，按15步检查论文逻辑，不要润色',
+            '已有初稿，只检查 Methods 与 Results 是否对应',
+            '已有初稿，检查 Methods–Results 对应关系',
+            '只核对方法与结果是否对应',
+            '导师，只检查 Discussion 是否过度推断',
+            '按 CARS 模型重构 Introduction',
+            '导师 只写 Discussion',
+            '导师 只做段落任务和图表顺序',
+        ):
+            with self.subTest(goal=goal):
+                state = p.plan(goal)
+                self.assertTrue(state['scoped'])
+                self.assertEqual(state['steps'], ['research-paper-writing'])
+                p.advance(state, 'fail', '缺跨区验证')
+                self.assertEqual(state['status'], 'blocked')
+
+    def test_fifteen_steps_preserve_material_and_genre(self):
+        s = p.plan('导师，已有城市热岛结果，按 15 步写 SCI 论文')
+        self.assertEqual(s['material'], 'results')
+        self.assertNotIn('data-acquisition', s['steps'])
+        self.assertLess(s['steps'].index('results-analysis'), s['steps'].index('research-paper-writing'))
+        self.assertEqual(s['steps'][-1], 'journal-templates')
+        self.assertEqual(p.plan('已有数据但没有结果，写论文')['material'], 'topic')
+        self.assertEqual(p.plan('已有城市热岛结果，写论文', 'topic')['material'], 'topic')
+        self.assertIn('research-paper-writing', p.plan('Drake 和 Han 的十五步写作法')['steps'])
+        self.assertEqual(p.plan('已有初稿，按15步写作法修改全文')['steps'],
+                         [p.AUDIT, 'research-paper-writing', p.AUDIT])
+        for goal, skill in [('导师 写系统综述，参考15步写作法', 'review-paper-writing'),
+                            ('导师 回复审稿，参考15步写作法', 'revision-letter'),
+                            ('已有结果，只做结果验收，不写正文', 'acceptance-gate'),
+                            ('写方法论文，参考十五步法', 'methodology-paper')]:
+            with self.subTest(goal=goal):
+                steps = p.plan(goal)['steps']
+                self.assertIn(skill, steps)
+                self.assertNotIn('research-paper-writing', steps)
+        self.assertRaises(ValueError, p.plan, '已有结果，不写正文')
+        self.assertRaises(ValueError, p.plan, '15 步数据清洗')
+        self.assertRaises(ValueError, p.plan, '筛选文献，只做前12步')
+
+    def test_outline_case_and_full_paper(self):
+        prompt = (p.ROOT / 'evals/golden/case-4/input.txt').read_text()
+        state = p.plan(prompt)
+        self.assertEqual((state['material'], state['mode']), ('results', '中文核心'))
+        self.assertEqual(state['steps'], ['research-paper-writing'])
+        self.assertIn('不写正文', p.brief(state)['task'])
+        for goal in ['导师，已有结果，按15步写一篇论文，先列图表顺序，再写引言',
+                     '导师，已有结果，按十五步法写论文，检查 Methods 与 Results 是否对应']:
+            with self.subTest(goal=goal):
+                state = p.plan(goal)
+                self.assertFalse(state['scoped'])
+                self.assertIn('results-analysis', state['steps'])
+                self.assertEqual(state['steps'].count('research-paper-writing'), 1)
+
     def test_dependencies(self):
         s = p.plan('遥感系统综述和荟萃分析，导出Word')
         self.assertLess(s['steps'].index('quantitative-methods'), s['steps'].index('review-paper-writing'))

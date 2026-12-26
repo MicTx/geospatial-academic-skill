@@ -1,11 +1,11 @@
 ---
 name: research-paper-writing
-description: Complete workflow for designing, writing, and polishing geospatial domain research articles. Invoke when user needs to write original research papers in GIS, remote sensing, or spatial analysis fields.
+description: Plan, draft or diagnose geospatial research articles with Drake and Han’s 15 steps. Covers 15步写作法、论文提纲、方法与结果对应、CARS 引言、讨论过度推断 and paragraph or figure order.
 license: CC BY-NC-SA 4.0
 metadata:
   version: 3.0.0
   created: 2026-03-05
-  last_reviewed: 2026-06-14
+  last_reviewed: 2026-12-26
 ---
 
 # Geospatial Domain Research Paper Writing Skill
@@ -18,6 +18,23 @@ This skill provides a complete atomic workflow for designing, writing, and polis
 - User needs to design a research article structure
 - User wants to understand research paper writing patterns
 - User asks to create a research framework for GIS/RS topics
+
+## Start with the evidence
+
+Read the [15-step workflow and worked example](references/fifteen-steps.md) and
+[writing rules](rules.md) before drafting or diagnosing an original paper.
+Use the author's brief, verified outputs and claim index. Keep the requested scope.
+
+| Request | What to deliver |
+|---|---|
+| Topic or proposed study | Questions, design, evidence needed and a provisional outline. Leave findings open. |
+| Outline or 15 步写作提纲 | Steps 1–12. Return the central claim, evidence table, CARS outline, objections and responses, paragraph tasks and figure order. Stop before prose. |
+| Existing draft or one section | Trace the relevant passages to evidence. Report gaps first. For a check only, give locations and corrections. Rewrite only the requested text. |
+| Full original article | Check steps 1–12 first. Write topic sentences (13), closing sentences (14), then supporting sentences (15). Finish with the abstract and final title. |
+
+The IMRAD layout below describes the finished manuscript. Journal instructions
+and the available evidence determine the section lengths, counts and figures.
+Template numbers, places and citations are illustrations only.
 
 ---
 
@@ -50,7 +67,7 @@ This skill provides a complete atomic workflow for designing, writing, and polis
      - What is missing or insufficient
      - Why current approaches are inadequate
    - Section 1.4: Research Objectives
-     - 3-5 specific research questions
+     - Specific research questions that the analyses can answer
      - Contribution statement
 
 5. Study Area (0.5-1 page)
@@ -76,7 +93,7 @@ This skill provides a complete atomic workflow for designing, writing, and polis
 
 8. Discussion (3-5 pages)
    - Section 5.1: Interpretation of Results
-     - Explain why results occur
+     - Weigh interpretations against alternatives and the study design
    - Section 5.2: Comparison with Previous Studies
      - Agreement/disagreement with literature
    - Section 5.3: Limitations
@@ -122,21 +139,16 @@ This skill provides a complete atomic workflow for designing, writing, and polis
 
 ## Part 2: Content Logic Model
 
-### 2.1 Introduction Logic Flow
+### 2.1 Introduction (CARS)
 
 ```
-[Broad Context] → [Specific Problem] → [Literature Status] → [Gap Identification] → [Research Objectives]
+[What is known and why it matters] → [Unresolved question] → [How this study addresses it]
 ```
 
-**Example Structure:**
-1. Urban heat island (UHI) is a critical environmental issue (Global context)
-2. Beijing has experienced rapid urbanization leading to severe UHI (Specific context)
-3. Previous studies have used Landsat (L-3), MODIS (L-4), and in-situ data (L-5)
-4. However, most studies focus on surface temperature, ignoring the interaction with local meteorology (Gap)
-5. This study aims to (Objectives):
-   - Quantify spatiotemporal patterns of UHI in Beijing
-   - Analyze the relationship between UHI and land cover changes
-   - Identify driving factors using meteorological data
+**Example outline for temperature prediction**
+1. Identify which populations and validation units the closest studies actually cover. Cite verified sources.
+2. Explain why a test on new locations within a training city leaves transfer to a new city unresolved.
+3. Ask whether model rankings change between within-city and held-out-city tests. Point to both comparisons.
 
 ### 2.2 Methods Section Logic
 
@@ -148,24 +160,24 @@ This skill provides a complete atomic workflow for designing, writing, and polis
 - **Data**: Source, resolution, temporal coverage, quality control
 - **Processing**: Step-by-step with sufficient detail for replication
 - **Parameters**: Specific values, justification for choices
-- **Validation**: Metrics, baseline methods, statistical significance
+- **Validation**: Metrics, baselines, holdout units, uncertainty and applicable tests
 
 ### 2.3 Results Section Logic
 
 ```
-[Present Main Finding] → [Provide Evidence] → [Quantify with Statistics] → [Visualize with Figures]
+[Question] → [Method used] → [Observation or estimate] → [Output location]
 ```
 
 **For each result:**
 - State the finding clearly
 - Support with data (table/statistic)
-- Explain in 1-2 sentences
-- Reference relevant figures
+- State the denominator, scale, uncertainty and any contrary results
+- Reference the relevant figure, table or other traceable output
 
 ### 2.4 Discussion Section Logic
 
 ```
-[What: Summarize Key Findings] → [Why: Interpret Mechanisms] → [Compare: Contextualize with Literature] → [Limitations: Acknowledge Constraints] → [Future: Suggest Directions]
+[Interpret results in context] → [Test competing explanations] → [Answer each objection] → [Close within the evidence]
 ```
 
 ---
@@ -214,7 +226,7 @@ Root Mean Square Error (RMSE) in meters
 ```
 
 **Template for Reporting:**
-"The classification results were evaluated using a confusion matrix. Overall accuracy reached 87.5%, with a Kappa coefficient of 0.82. Table X shows the detailed accuracy metrics for each land cover class."
+"On [held-out units], overall accuracy was [value] across [sample size] reference observations. Table [ID] reports accuracy by class."
 
 ### 3.3 Data Source Description Templates
 
@@ -247,8 +259,8 @@ for the period [dates] at [temporal resolution, e.g., daily].
 **Template:**
 ```
 The study area covers [city/region name] located in [province/country],
-with coordinates ranging from [minLon]°E to [maxLon]°E latitude
-and [minLat]°N to [maxLat]°N longitude (Figure 1).
+with coordinates ranging from [minLon] to [maxLon] longitude
+and [minLat] to [maxLat] latitude (Figure [ID]).
 The total area is approximately [X] km².
 
 The region experiences a [climate type] climate with mean annual temperature
@@ -357,7 +369,7 @@ with built-up area expanding from [X] km² in [year] to [X] km² in [year].
 ### Task 4: Accuracy Assessment
 - [ ] Prepare validation dataset
 - [ ] Calculate accuracy metrics
-- [ ] Perform statistical tests
+- [ ] Report uncertainty and any tests justified by the design
 - [ ] Document validation approach
 
 ### Task 5: Results Analysis
@@ -366,18 +378,17 @@ with built-up area expanding from [X] km² in [year] to [X] km² in [year].
 - [ ] Explore relationships
 - [ ] Interpret findings
 
-### Task 6: Manuscript Writing
-- [ ] Write Introduction
-- [ ] Write Study Area
-- [ ] Write Methods
-- [ ] Write Results
-- [ ] Write Discussion and Conclusion
+### Task 6: Plan the argument and figures (steps 1–12)
+- [ ] Check the working thesis and narrative against the verified results
+- [ ] Map objectives, methods, results and interpretations in both directions
+- [ ] Outline CARS, pair each objection with a response and choose a closing point
+- [ ] Assign one job to each paragraph and order existing maps, figures and tables by first use
+- [ ] Read the caption openings together and check the scope of the claims
 
-### Task 7: Figure and Table Preparation
-- [ ] Create location map
-- [ ] Design methodology flowchart
-- [ ] Generate results figures
-- [ ] Prepare summary tables
+### Task 7: Draft the requested prose (steps 13–15)
+- [ ] Write the topic sentences, then the closing sentences
+- [ ] Insert verified support between them and remove planning notes
+- [ ] For a full paper, check the abstract and title against the completed text
 
 ### Task 8: Revision and Polishing
 - [ ] Check logical flow
@@ -392,6 +403,7 @@ with built-up area expanding from [X] km² in [year] to [X] km² in [year].
 
 | Need | Go To |
 |------|-------|
+| Argument, structure audit or outline | [15 steps](references/fifteen-steps.md) |
 | Structure template | Part 1 |
 | Geospatial-specific guidelines | Part 3 |
 | Paragraph templates | Part 4 |
@@ -415,6 +427,8 @@ This skill should be invoked when:
 - "What are the key components of a geospatial research article?"
 - "写一篇遥感研究论文"
 - "帮我写 SCI 论文"
+- "已有结果，只做 15 步写作提纲，不写正文"
+- "已有初稿，只检查 Methods 与 Results 是否对应"
 - "中文核心期刊研究论文怎么写"
 
 ---

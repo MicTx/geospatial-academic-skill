@@ -53,12 +53,11 @@ Phase 2: Data Collection
 
 Phase 3: Analysis
 → Use python/R for spatial analysis
-→ Use xlsx for statistical analysis
+→ Generate data figures and tables from traceable analysis outputs
 
 Phase 4: Writing
-→ Use LLM for drafting
-→ Use image-generation for figures
-→ Use xlsx for tables
+→ Check the argument, paragraph tasks and caption sequence (steps 1–12)
+→ Draft topic sentences, closings and supporting evidence (steps 13–15)
 
 Phase 5: Polish
 → Use LLM for review

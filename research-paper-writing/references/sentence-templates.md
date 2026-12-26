@@ -1,6 +1,6 @@
 # Sentence-Level Templates
 
-> Extracted from `../SKILL.md`. Loaded on demand.
+> Use only after [planning the argument](fifteen-steps.md). Replace each placeholder with verified material. An unsupported statement belongs in the gap list.
 
 ## Part 5: Sentence-Level Templates
 
@@ -17,9 +17,8 @@
 - "A number of approaches have been proposed to address..."
 
 **For Gap Identification:**
-- "Despite these advances, several challenges remain..."
-- "However, [topic] has received limited attention..."
-- "A critical gap exists in understanding..."
+- "These estimates cover [observed setting], leaving [specific question] unresolved."
+- "[Study A] and [study B] differ in [design feature], which limits comparison of [outcome]."
 
 **For Objectives:**
 - "To address this gap, this study aims to..."
@@ -55,7 +54,7 @@
 **For Quantifying:**
 - "...increased/decreased from [X] to [Y], representing a [Z]% change."
 - "...ranged from [X] to [Y], with a mean of [Z]."
-- "...significantly positively/negatively correlated with... (r = [X], p < 0.05)."
+- "The estimated correlation was [r] across [analysis units], with [verified uncertainty and method]."
 
 **For Figure Reference:**
 - "As shown in Figure X,..."
@@ -66,8 +65,8 @@
 
 **For Interpretation:**
 - "This finding suggests that..."
-- "This can be attributed to..."
-- "This may be explained by..."
+- "[Mechanism] could explain [observation], although [alternative] would also predict it."
+- "Distinguishing these explanations would require [specific evidence]."
 
 **For Comparison:**
 - "This result is consistent with previous studies..."

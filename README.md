@@ -34,12 +34,20 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 | --- | --- | --- |
 | 研究问题和待验证的空间分析流程 | DEM 地表变化，只做合成真值对照 | 预设真值、容差、故障用例和对照记录 |
 | 已有定量结果 | 已有城市热岛结果，只做结果验收 | 留出区域、参照来源、实际误差和证据支持范围 |
+| 核验过的分析和图表 | 已有结果，只做 15 步写作提纲，不写正文 | 一句话发现、目的与方法及结果对应表、引言与讨论提纲、段落任务和图序 |
+| 研究论文初稿 | 已有初稿，只检查 Methods 与 Results 是否对应 | 逐项指出缺失的方法、未报告的结果和原稿位置 |
 | 综述题目 | 导师，城市绿地遥感系统综述，中文核心，全流程 | 检索与筛选记录、证据表和综述草稿 |
 | 审稿意见和论文原稿 | 导师，回复审稿意见，复核跨城验证和修订位置 | 逐条回复、证据定位和修订清单 |
 
 **合成真值对照**用于检查分析流程能否找回已知变化并识别错误输入。**结果验收**用于检查独立参照、时空留出和误差是否支持研究主张。两项规程都可单独使用，也可在多步研究中随实验设计、分析和写作执行。[合成真值](./planted-truth/SKILL.md) · [结果验收](./acceptance-gate/SKILL.md)
 
 多阶段稿件可用「导师」模式记录产物、作者决策和返工原因，续做时沿用原状态文件。宿主 Agent 执行分析和核对证据，作者确认研究意图、署名与投稿决定。
+
+## 从结果到初稿
+
+从 v3.4.0 起，实证论文默认采用 [Drake 与 Han（2025）的 15 步写作法](https://doi.org/10.1371/journal.pcbi.1013505)。第 1–12 步先核对论证和图表，再写主题句、结句和支撑句。只有选题时先列待验证的问题。[两城温度预测示例](./research-paper-writing/references/fifteen-steps.md)展示怎样处理城内与跨城验证结果相反的情形。
+
+> /geo-academy 导师，已有城市热岛结果，按 15 步写 SCI 论文。用一句话概括核心发现，核对目的、方法与结果。按 CARS 组织引言，逐条回应讨论中的竞争解释。先排段落和图表，再起草正文。证据不足时指出缺口，保留相反结果，不编造数据、检验或文献。
 
 ## 文档
 
@@ -66,6 +74,7 @@ python3 -B scripts/run_evals.py
 @software{geospatial-academic-skill,
   title = {Geospatial Academic Writing Skills},
   author = {Geospatial Academic Writing Team},
+  version = {3.4.0},
   year = {2026},
   url = {https://github.com/MicTx/geospatial-academic-skill},
   license = {CC BY-NC-SA 4.0}

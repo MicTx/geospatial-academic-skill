@@ -52,6 +52,29 @@ class Supervisor(unittest.TestCase):
         p.advance(s, 'resume', '收到输出表')
         self.assertEqual(p.brief(s)['status'], 'active')
 
+    def test_writing_handoff(self):
+        for goal, expected in [('已有结果，只做15步写作提纲，不写正文', '1–12'),
+                               ('已有结果，按15步写作法，先别写正文', '1–12'),
+                               ('已有初稿，只检查 Methods 与 Results 是否对应', '缺口'),
+                               ('已有初稿，预审并润色', '保留原有结构'),
+                               ('已有初稿，只写摘要', '指定'),
+                               ('已有结果，按十五步法写论文', '13–15')]:
+            with self.subTest(goal=goal):
+                state = p.plan('导师 ' + goal)
+                while state['steps'][state['index']] != 'research-paper-writing':
+                    p.advance(state, 'pass', '演练', artifact='前序记录', challenge='反查')
+                card = p.brief(state)
+                self.assertIn(expected, card['task'])
+                guide = p.ROOT / card['guide']
+                self.assertTrue(guide.is_file())
+                self.assertIn('10.1371/journal.pcbi.1013505', guide.read_text())
+                if state['scoped']:
+                    self.assertNotIn('最后写摘要', card['task'])
+                p.advance(state, 'block', '缺少原始结果')
+                self.assertNotIn('guide', p.brief(state))
+                p.advance(state, 'resume', '收到原始结果')
+                self.assertEqual(p.brief(state), card)
+
     def test_author_and_rework(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'state.json'

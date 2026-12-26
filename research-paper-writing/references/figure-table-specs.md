@@ -1,10 +1,15 @@
 # Figure and Table Specifications
 
-> Extracted from `../SKILL.md`. Loaded on demand.
+> The numbering and values below are illustrative. Use the [paragraph plan](fifteen-steps.md) to set the order of first mention. Trace every plotted value to actual output.
 
 ## Part 6: Figure and Table Specifications
 
-### 6.1 Required Figures
+### 6.1 Figure choices
+
+Open each caption with a sentence that conveys the point. Read these sentences
+in sequence, then check that the captions define the units, period, spatial
+extent, sample size, legend, and any error bars or tests. Use consistent scales
+for comparable maps and explain exceptions.
 
 **Figure 1: Location Map (Study Area)**
 - Location inset showing position within country/region
@@ -23,7 +28,7 @@
 - Bar charts (for comparisons)
 - Statistical diagrams
 
-### 6.2 Required Tables
+### 6.2 Table examples
 
 **Table 1: Data Summary**
 | Data Type | Source | Spatial Resolution | Temporal Coverage | Application |
@@ -44,7 +49,7 @@
 | Variable | Mean | Std Dev | Min | Max | Correlation with UHI |
 |----------|------|---------|-----|-----|---------------------|
 | LST | 32.5 | 3.2 | 25.1 | 41.8 | - |
-| NDVI | 0.35 | 0.18 | 0.05 | 0.72 | -0.68** |
+| NDVI | 0.35 | 0.18 | 0.05 | 0.72 | -0.68 |
 
 ---
 

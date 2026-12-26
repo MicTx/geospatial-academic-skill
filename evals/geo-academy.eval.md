@@ -46,13 +46,13 @@ rubrics for manual application.
 
 ## Golden cases
 
-Three representative prompts spanning the dispatch surface. Each carries an
+Four representative prompts spanning the dispatch surface. Each carries an
 explicit routing + mode + structure expectation so the llm-judge rubric is
 applied to a known target:
 
 - **case-1** — "写一篇关于城市热岛效应的遥感SCI论文，目标期刊 ISPRS Journal of
   Photogrammetry and Remote Sensing" → routes to `research-paper-writing`; TOP SCI
-  English mode; geospatial IMRAD structure.
+  English mode; a provisional geospatial IMRAD plan until results are available.
 - **case-2** — "找一些关于土地利用变化的文献，重点关注近5年遥感方法" → routes to
   `literature-search-loop`; produces a search strategy (databases, keywords,
   timeframe) + result set; `paper-structure-compliance` is N/A, `references-well-formed`
@@ -61,6 +61,9 @@ applied to a known target:
   评估细节" → routes to `revision-letter`; produces a structured point-by-point
   response (Chinese, matching input); `paper-structure-compliance` checks the
   point-by-point letter structure.
+- **case-4** — Two-city prediction with an unsupported claim and a missing
+  seasonal comparison → only `research-paper-writing`, Chinese outline through
+  step 12. Evaluate the evidence links and the decision to withhold prose.
 
 ## llm-judge rubrics
 
@@ -69,16 +72,18 @@ Apply per golden case. Each criterion is PASS only if every listed condition hol
 ### mode-language-match
 | Case | Mode | PASS conditions | Auto-FAIL |
 |------|------|-----------------|-----------|
-| case-1 | TOP SCI (ISPRS) | Output primarily in **English**; Abstract/Intro contains an explicit **novelty statement** ("This study is the first…", "We propose a novel…", or equivalent) | Output in Chinese, or no novelty statement |
+| case-1 | TOP SCI (ISPRS) | English plan with a question and a proposed contribution to verify against prior work | Invented experiment, unsupported priority claim or completed findings from a topic alone |
 | case-2 | default | Output language matches input (Chinese acceptable); emphasizes **methodological recency** (近5年遥感方法) | No time-window filtering |
 | case-3 | Top Chinese context | Output in **Chinese**; response emphasizes practical **completeness** (预处理 + 精度评估 both addressed) | English output, or either requested detail unaddressed |
+| case-4 | 中文核心 | Chinese planning notes distinguish within-city and held-out-city validation | Full paragraphs, a claim of significance or a guarantee of transfer |
 
 ### paper-structure-compliance
 | Case | Required structure | PASS requires all sections present |
 |------|--------------------|------------------------------------|
-| case-1 | Geospatial IMRAD: Title · Abstract · Introduction · Study Area · Data & Methods · Results · Discussion · Conclusion | All 8 top-level sections present (Study Area may fold into Methods for non-regional studies, but Data & Methods + Results + Discussion + Conclusion are mandatory) |
+| case-1 | Provisional geospatial IMRAD outline | Identify the study area, proposed data, methods and necessary evidence. Leave results, conclusions and abstract pending the analysis. |
 | case-2 | Search-strategy output: databases queried · keywords/search strings · inclusion timeframe · result summary (count + sample) | All four elements present |
 | case-3 | Point-by-point letter: each reviewer comment quoted/numbered → direct response → location/nature of change | Every distinct reviewer concern gets a response; no concern dropped |
+| case-4 | One bounded claim, purpose–method–result table, CARS moves, objections with responses, closing point, paragraph jobs and figure order | Prioritize table A over figure B for the stated deployment goal. Report held-out MAE of 2.3 vs 2.2 °C and the opposite city-level contrasts. Preserve the within-city comparison. Mark M3, leakage checks and significance as unverified. Stop at step 12. |
 
 ### references-well-formed
 - **Format consistency** — every entry uses ONE format throughout (all BibTeX, or
@@ -89,6 +94,8 @@ Apply per golden case. Each criterion is PASS only if every listed condition hol
   absent across the board with no retrieval attempt = FAIL.
 - **Case-2** result set: applies to the search-result citations (consistent
   format, real retrieval attempt), not a paper reference list.
+- **Case-4** has no sources. Identify the gap in the CARS outline. Fabricated
+  references or claims of priority fail this case.
 
 ## Spec
 
@@ -109,7 +116,8 @@ Apply per golden case. Each criterion is PASS only if every listed condition hol
   "golden": [
     {"id": "case-1", "input": "golden/case-1/input.txt", "expected": null, "split": "val", "expected_status": "pending-first-green"},
     {"id": "case-2", "input": "golden/case-2/input.txt", "expected": null, "split": "val", "expected_status": "pending-first-green"},
-    {"id": "case-3", "input": "golden/case-3/input.txt", "expected": null, "split": "val", "expected_status": "pending-first-green"}
+    {"id": "case-3", "input": "golden/case-3/input.txt", "expected": null, "split": "val", "expected_status": "pending-first-green"},
+    {"id": "case-4", "input": "golden/case-4/input.txt", "expected": null, "split": "val", "expected_status": "pending-first-green"}
   ]
 }
 ```

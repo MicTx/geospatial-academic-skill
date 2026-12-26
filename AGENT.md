@@ -68,6 +68,10 @@ python3 scripts/paper_loop.py example-paper.json show
 
 新建或实质修改定量分析时，设计阶段按 [planted-truth](./planted-truth/SKILL.md) 和 [acceptance-gate](./acceptance-gate/SKILL.md) 预设对照、留出与判据。正式分析前运行适用的合成对照，核验定量结果时查最终留出、参照独立性与正负对照。将产物和反驳检查记入当前步骤的验收记录。仅做设计时交计划，接手已有结果时区分事前证据与事后复核。明确要求单独做「合成真值」或「结果验收」时调度对应模块，返工可用 `--to planted-truth` 或 `--to acceptance-gate`，沿用范围限制和返工预算。
 
+实证研究论文进入 `research-paper-writing` 时，按[15 步写作法](./research-paper-writing/references/fifteen-steps.md)复用简报、主张索引和已有图表。第 1–12 步先核对一句话发现、目的与方法及结果的对应表、CARS 引言、解释与逐条质疑回应、末段主旨、段落任务及图序。提纲到此交付。整稿核对通过后依次写主题句、结句、支撑句，最后核对摘要与标题。用同一写作步骤记录验收，导师模式的 `supervisor.guide` 指向操作示例。
+
+现稿按原句、段号和证据位置逆查。只查逻辑时只列断点、可写范围和补证动作，只改一节时不扩写全文。预审时检查是否把描述差异写成显著、把相关写成因果，或把城内验证外推到新城。综述、方法论文、短通讯、跨学科稿和返修保留各自的交付结构。
+
 仅对适用项验收，不适用须记理由。无法取得全文时标明证据等级，不编造 DOI、实验、结论或页行。只有主题时可先交框架与研究计划，禁止把预期写成结果。
 
 明确要求 loop 或全流程时持续执行到停止条件。单步请求不自行扩展。每次 `fail` 消耗一次全局返工额度（默认 3，范围 1–10），子技能共享预算，不递归启动新循环。连续两次相同技能、目标与缺口停止为 `stalled`，额度用完后再次失败为 `limit`。两者均交付最近可用版本与待决问题。全部验收后 `done` 仅表示本次范围完成。交付时列出已验证产物、仍存风险和状态文件路径。
@@ -78,7 +82,7 @@ python3 scripts/paper_loop.py example-paper.json show
 
 | 触发词 | 对应 Skill | 功能 |
 |--------|------------|------|
-| **"写论文"** | research-paper-writing | 根据主题生成论文框架和内容 |
+| **"写论文"、"15 步写作法"、"论文提纲"、"论文逻辑检查"** | research-paper-writing | 按已有证据交提纲、诊断或研究稿 |
 | **"写综述"** | review-paper-writing | 生成综述论文 |
 | **"写方法"** | methodology-paper | 生成方法论文 |
 | **"短通讯"** | short-communication | 生成短通讯/Letter |
@@ -116,12 +120,12 @@ python3 scripts/paper_loop.py example-paper.json show
 
 **Path A：主题驱动**
 ```
-输入主题 → 文献调研 → 框架设计 → 内容撰写 → 格式调整
+输入主题 → 文献调研与设计 → 分析及结果核验 → 论证与图表提纲 → 起草与复核 → 格式调整
 ```
 
 **Path B：材料驱动**
 ```
-上传草稿/审稿意见 → 分析材料 → 改进建议 → 重新撰写
+读取结果、草稿或审稿意见 → 定位证据与缺口 → 按指定范围起草、诊断或返修
 ```
 
 ### 34 个 Skills 概览
@@ -174,7 +178,7 @@ python3 scripts/paper_loop.py example-paper.json show
 | Skill | 触发关键词 | 优先级 |
 |-------|------------|--------|
 | **review-paper-writing** | 综述、review、文献综述、系统评价、literature review、survey | 高 |
-| **research-paper-writing** | 研究论文、研究文章、original research、实证研究、写论文 | 高 |
+| **research-paper-writing** | 研究论文、研究文章、original research、实证研究、写论文、15 步写作法、论文提纲、论文逻辑检查 | 高 |
 | **methodology-paper** | 方法论、算法、方法描述、methodology、framework | 高 |
 | **short-communication** | 短通讯、short communication、letter、rapid communication | 中 |
 | **revision-letter** | 返修、revision、审稿意见、response、rebuttal、回复审稿 | 高 |
@@ -595,7 +599,7 @@ rejection-strategy
 |------|-------------|--------------|
 | **创新性要求** | 必须突出 Novelty | 强调应用价值 |
 | **方法论** | 详细方法描述+对比实验 | 注重实用性 |
-| **文献引用** | 50+ 篇，近年为主 | 30+ 篇，中外结合 |
+| **文献引用** | 核对国际同类研究与关键原文 | 核对国内外同类研究与地方证据 |
 | **写作风格** | 正式专业英文 | 符合中文习惯 |
 | **图表要求** | 符合国际期刊标准 | 符合国内规范 |
 | **结构偏好** | IMRAD 标准化 | 略有调整 |
@@ -925,20 +929,17 @@ Evolve  → 进化：从历史中学习，持续优化
 
 ## 11. 路线图（未实现方向）
 
-> 以下方向为规划中的能力，**当前版本（3.2.0）尚未实现**，不构成现有调度行为的一部分。
-> 详细设计稿归档于 [`docs/roadmap/`](./docs/roadmap/)，供后续迭代参考。
+当前可用能力见[论文流程与验收](#paper-loop)及第 0–10 节。下表仅列规划方向。
 
-| 方向 | 说明 | 设计稿 |
-|------|------|--------|
-| RAG 知识检索 | 期刊/规范/术语/范文的动态检索增强 | [docs/roadmap/rag/](./docs/roadmap/rag/) |
-| 长期记忆 | 跨会话用户画像与任务历史 | [docs/roadmap/memory/](./docs/roadmap/memory/) |
-| 多模态交互 | 图像/语音输入与图表/语音输出 | [docs/roadmap/multimodal/](./docs/roadmap/multimodal/) |
-| Multi-Agent 协作 | 主编/研究员/写作员/审核员/编辑团队协作 | [docs/roadmap/multi-agent/](./docs/roadmap/multi-agent/) |
-| 自主学习 | Few-shot / 主动 / 反馈学习 | [docs/roadmap/learning/](./docs/roadmap/learning/) |
-| 动态工具系统 | 工具动态注册 / 发现 / 组合 | [docs/roadmap/tools/](./docs/roadmap/tools/) |
-| 元认知与自我修复 | 自我反思、错误检测恢复、动态规则引擎 | [meta-cognition](./docs/roadmap/meta-cognition/) · [self-healing](./docs/roadmap/self-healing/) · [rules](./docs/roadmap/rules/) |
-
-**现状**：当前版本的核心能力是 §0-11 描述的调度系统——触发词路由、期刊模式识别（TOP SCI / Top 中文）、Skills 依赖链、Rules 验证、MCP 工具集成、输出格式标准、PDCA 质量闭环。上表方向将在后续版本逐步落地。
+| 方向 | 说明 |
+|------|------|
+| RAG 知识检索 | 动态检索期刊规范、术语和范文 |
+| 长期记忆 | 跨会话保留用户偏好与任务历史 |
+| 多模态交互 | 支持图像、语音输入和图表、语音输出 |
+| Multi-Agent 协作 | 协调主编、研究员、写作和审核角色 |
+| 自主学习 | 从示例和反馈中学习 |
+| 动态工具系统 | 动态注册、发现和组合工具 |
+| 元认知与自我修复 | 检测错误并调整执行策略 |
 
 ---
 
@@ -952,3 +953,4 @@ Evolve  → 进化：从历史中学习，持续优化
 | 2026-12-20 | 3.1.0 | 按材料与任务范围路由、证据复核、断点续做及可选技能协作 |
 | 2026-12-20 | 3.2.0 | 导师模式、作者决策、产物版本核验与双语组会演练 |
 | 2026-12-24 | 3.3.0 | 合成真值对照、时空留出与定量结果验收 |
+| 2026-12-27 | 3.4.0 | [实证论文 15 步写作法](./research-paper-writing/references/fifteen-steps.md)，区分提纲、证据核查、单节修改与整稿写作 |

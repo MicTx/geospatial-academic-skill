@@ -1,17 +1,17 @@
 ---
 name: geo-academy
-description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop, 论文导师, research supervisor, 合成真值, 结果验收.
+description: Geospatial academic paper writing assistant for GIS, remote sensing, spatial analysis, and urban planning. Covers literature research, paper writing, reviewer response, and empirical research methodology. Targets TOP SCI and top Chinese core journals. Triggers include 写论文, 15步写作法, 论文提纲, 论文逻辑检查, 写综述, 找文献, 回复审稿, 因果推断, 空间分析, 创新点, 遥感, GIS, 论文全流程, 论文返修, paper loop, 论文导师, research supervisor, 合成真值, 结果验收.
 activation: /geo-academy
 license: CC BY-NC-SA 4.0
 metadata:
   author: Geospatial Academic Writing Team
-  version: 3.3.0
+  version: 3.4.0
   created: 2026-03-05
-  last_reviewed: 2026-12-24
+  last_reviewed: 2026-12-27
   review_interval_days: 90
 provenance:
   maintainer: Geospatial Academic Writing Team
-  version: 3.3.0
+  version: 3.4.0
   created: 2026-03-05
   source_references:
     - https://github.com/MicTx/geospatial-academic-skill
@@ -50,7 +50,8 @@ provenance:
 
 | 触发词 | 功能 |
 |--------|------|
-| "写论文" | 生成研究论文 |
+| "写论文"、"15 步写作法" | 实证研究先核对主张、证据和图序，再按[15 步写作法](./research-paper-writing/references/fifteen-steps.md)成稿 |
+| "论文提纲"、"论文逻辑检查" | 只交第 1–12 步提纲，或按现稿定位证据缺口 |
 | "写综述" | 生成综述论文 |
 | "写方法" | 生成方法论文 |
 | "短通讯" | 生成短通讯/Letter |
@@ -116,13 +117,13 @@ provenance:
 ### Path A：主题驱动
 
 ```
-输入主题 → 文献调研 → 框架设计 → 内容撰写 → 格式调整
+输入主题 → 文献调研与设计 → 分析及结果核验 → 论证与图表提纲 → 起草与复核 → 格式调整
 ```
 
 ### Path B：材料驱动
 
 ```
-上传草稿/审稿意见 → 分析材料 → 改进建议 → 重新撰写
+读取结果、草稿或审稿意见 → 定位证据与缺口 → 按指定范围起草、诊断或返修
 ```
 
 ---
@@ -204,7 +205,7 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 
 ## 版本
 
-当前版本：3.3.0
+当前版本：3.4.0
 
 | 版本 | 更新 |
 |------|------|
@@ -213,3 +214,5 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 | 3.0 | 实证研究方法论 + 触发词系统 |
 | 3.1 | 材料感知路由、可恢复的证据复核循环与可选协作技能 |
 | 3.2 | 导师协作、作者决策与过期证据复核 |
+| 3.3 | 合成真值对照、时空留出与定量结果验收 |
+| 3.4 | 实证论文 15 步写作法，支持单独列提纲、核查论证或修改指定章节 |

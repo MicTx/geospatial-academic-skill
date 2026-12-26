@@ -24,15 +24,16 @@
 
 | Problem | Symptom | Solution |
 |---------|---------|----------|
-| No quantification | "Just describes figures" | Add statistics with p-values |
-| Disconnected | "Results don't address objectives" | Map each result to research question |
+| No quantification | "Just describes figures" | Locate estimates, units, denominators and available uncertainty in the output |
+| Disconnected | "Results don't address objectives" | Check the [two-way evidence table](fifteen-steps.md) for missing methods or results |
 | Figure overload | "Too many similar figures" | Combine, select most informative |
 
 ### 8.4 Discussion Issues
 
 | Problem | Symptom | Solution |
 |---------|---------|----------|
-| Repetition | "Just restates results" | Interpret, explain mechanisms |
+| Repetition | "Just restates results" | Interpret the comparison, test alternatives and respond to objections |
+| Overclaim | "Significantly improved" from two means | Report the observed difference. Check the test and causal design separately. |
 | No literature | "Doesn't compare to others" | Cite related studies |
 | Weak limitations | "Token acknowledgment" | Be specific about constraints |
 

@@ -34,12 +34,20 @@ Start a new session and invoke `/geo-academy` with your request. For other hosts
 | --- | --- | --- |
 | A research question and a spatial analysis pipeline | Use planted-truth to check DEM surface change | Known values, tolerances, fault cases, and control results |
 | Quantitative results | Results available, run an acceptance gate for my urban heat island study | Holdout regions, reference sources, measured errors, and supported claims |
+| Verified results and figures | Results available, prepare a 15-step paper outline | Main claim, evidence table, introduction and discussion plans, paragraph purposes and figure order |
+| Manuscript draft | Manuscript draft, check Methods and Results alignment | Locations of missing methods and unreported results |
 | A review topic | Supervisor, remote sensing systematic review of urban green space, end-to-end | Search and screening records, an evidence table, and a review draft |
 | Reviewer comments and a manuscript | Supervisor, help respond to reviewer comments and check cross-city validation | Point-by-point responses, evidence locations, and a revision checklist |
 
 **Planted truth** checks whether an analysis pipeline recovers a known change and detects faulty inputs. **The acceptance gate** checks whether independent references, spatial or temporal holdouts, and measured errors support a claim. Use each skill on its own or within a multi-stage study. [Planted truth](./planted-truth/SKILL.md) · [Acceptance gate](./acceptance-gate/SKILL.md)
 
 Supervisor mode records artifacts, author decisions, and reasons for rework. Reuse the existing state file to resume. The host agent runs the analysis and checks evidence. Authors confirm the research intent, authorship, and submission decisions.
+
+## From results to a draft
+
+Starting with v3.4.0, original research articles use [Drake and Han’s 15 steps (2025)](https://doi.org/10.1371/journal.pcbi.1013505). Steps 1–12 establish the argument and order the figures. Steps 13–15 add topic sentences, closing sentences and supporting evidence, in that order. A topic alone yields a plan and open questions. The [two-city example](./research-paper-writing/references/paragraph-templates.md) shows how to handle a reversal in model ranking.
+
+> /geo-academy Supervisor, results available. Draft an SCI research paper on urban heat using the 15-step writing method. State one central finding and match each objective to the methods and results. Use CARS for the introduction, address competing explanations in the discussion, and plan paragraphs and figures before drafting. Flag unsupported claims and preserve conflicting results. Never invent data, tests or sources.
 
 ## Documentation
 
@@ -66,6 +74,7 @@ Skill content and documentation use [CC BY-NC-SA 4.0](./LICENSE). Software uses 
 @software{geospatial-academic-skill,
   title = {Geospatial Academic Writing Skills},
   author = {Geospatial Academic Writing Team},
+  version = {3.4.0},
   year = {2026},
   url = {https://github.com/MicTx/geospatial-academic-skill},
   license = {CC BY-NC-SA 4.0}

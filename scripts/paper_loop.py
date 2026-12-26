@@ -16,7 +16,7 @@ TRIGGERS = {
     'methodology-paper': '写方法|方法论文|methodology paper',
     'short-communication': '短通讯|short communication',
     'interdisciplinary-writing': '跨学科|interdisciplinary',
-    'research-paper-writing': '写论文|研究论文|撰写论文|research paper|(?:写|撰写).{0,60}论文|SCI论文',
+    'research-paper-writing': r'写论文|研究论文|撰写论文|research paper|(?:写|撰写).{0,60}论文|SCI\s*论文',
     'top-journal-analysis': '帮我看看|预审|顶刊分析|审稿模拟|润色|改稿',
     'literature-workflow': '文献工作流|文献全流程',
     'literature-login': '文献登录|数据库登录',
@@ -83,9 +83,25 @@ def directory(skill):
     return ('domain-skills/' if skill in DOMAINS else '') + skill
 
 
-SCOPE = r'只做|仅做|只需|仅需|只(?=写|改|润色|预审|核查|分析|导出|画图|筛选|查|找|检查)'
-NEGATIVE = r'(?:不要|不用|不做|无需|不需要|跳过|避免|不含|暂不|不再|do not |without )[^，,。；;！!\n]*'
-SECTION = r'(?:写|改|起草|撰写|重写)(?:论文的?)?(?:摘要|引言|方法部分|结果部分|讨论|正文|abstract|introduction)'
+SCOPE = r'(?:只|仅)(?:做|需|(?=给|列|写|改|润色|预审|核查|核对|分析|导出|画图|筛选|查|找|检查))'
+NEGATIVE = (r'(?:不要|不用|不做|无需|不需要|跳过|避免|不含|暂不|不再|[不别](?=(?:直接)?(?:写|润色|改正文))|do not |without )'
+            r'[^，,。；;！!\n]*')
+SECTION = (r'(?:写|改|起草|修订|重构)\s*(?:中英文|英文|中文)?\s*(?:论文的?)?\s*'
+           r'(?:摘要|引言|方法部分|结果部分|讨论|正文|abstract|introduction|methods?|results?|discussion)(?![a-z])'
+           r'|CARS\s*(?:模型)?\s*(?:引言|introduction)')
+FIFTEEN_STEPS = (r'(?:15|十五)\s*步\s*(?:法|(?:SCI\s*)?(?:论文)?写作|写论文|提纲|框架)'
+                 r'|(?:15|fifteen)[ -]steps?\s+(?:paper|writing|scientific|to write)')
+WHOLE_PAPER = (r'(?:写(?!作)|完成一篇)[^，,。；;]{0,24}论文(?=$|[\s，,。；;（(])'
+               r'|(?:写|修改|修订)全文|补充正文|(?:draft|write)\b[^,.\n]{0,32}research paper(?! outline)')
+OUTLINE = (r'(?:^|写作|论文|论证|段落|15\s*步|十五步)\s*(?:提纲|大纲|骨架|框架)'
+           r'|(?:列|给我?|生成)\s*(?:一份|一个)?(?:提纲|大纲)'
+           r'|(?:paper|manuscript|writing) outline')
+WRITING_PART = r'核心发现|段落任务|段落逻辑|图表顺序|主题句|结论句'
+METHOD_RESULTS = r'(?:methods?|方法)\s*(?:与|和|及|/|、|and|&|[-–—])\s*(?:results?|结果)'
+STRUCTURE_CHECK = (r'论文逻辑|(?:论文|段落)结构检查|^查逻辑'
+                   rf'|(?:检查|核对|核查)\s*{METHOD_RESULTS}'
+                   rf'|{METHOD_RESULTS}\s*(?:是否|的)?\s*(?:对应|匹配|一致|对照|alignment)'
+                   r'|(?:讨论|discussion)\s*(?:中|里)?\s*(?:是否|的)?\s*过度推断')
 LITERATURE = ('literature-search-loop', 'literature-deduplication',
               'literature-screening', 'literature-pdf')
 METHODS = ('experimental-design', 'planted-truth', 'data-acquisition', 'gis-spatial-analysis',
@@ -96,7 +112,8 @@ DELIVERY = ('journal-templates', 'results-export')
 MATERIALS = {
     'reviews': r'审稿意见|审稿人意见|reviewer comments|decision letter',
     'draft': r'初稿|现稿|已有稿件|手稿|全文润色|manuscript draft',
-    'results': r'(?:已有|已出|已完成|有了|已拿到)(?:实验|分析|统计)?结果|已完成分析|results available',
+    'results': (r'(?:已有|已出|已完成|有了|已拿到)[^，,。；;！!\n无没未缺不]{0,16}结果(?!验收|分析|部分)'
+                r'|已完成分析|results available'),
 }
 REPAIRS = (
     ('引用不符|引用错误|原文不符|页码错误', 'literature-pdf'),
@@ -114,6 +131,26 @@ def parse_scope(goal):
     positive = re.sub(NEGATIVE, '', goal, flags=re.I)
     parts = re.split(SCOPE, positive)
     return parts[-1].strip(), len(parts) > 1, positive
+
+
+def writing_scope(intent, goal):
+    """Recognize a writing deliverable that does not require a full paper run."""
+    if re.search(WHOLE_PAPER, intent, re.I):
+        return None
+    for pattern, scope in ((OUTLINE, 'outline'), (SECTION, 'section'),
+                           (STRUCTURE_CHECK, 'check'), (WRITING_PART, 'section')):
+        if re.search(pattern, intent, re.I):
+            return scope
+    if re.search(FIFTEEN_STEPS, goal, re.I) and re.search(r'前\s*(?:12|十二)\s*步', intent):
+        return 'outline'
+    if re.search(FIFTEEN_STEPS, intent, re.I):
+        if re.search(r'检查|审查|诊断', intent):
+            return 'check'
+        if re.search(r'[不别](?:要)?(?:直接)?写正文', goal):
+            return 'outline'
+        if not re.search(TRIGGERS['research-paper-writing'], intent, re.I):
+            return 'method'
+    return None
 
 
 def match_skills(intent):
@@ -152,7 +189,8 @@ GUIDANCE = {
     'conclusion-abstraction': ('逐句标注证据与适用边界', '哪句话超出了采样范围？'),
     'philosophical-analysis': ('区分观测、假设与机制', '相关性被误作了机制吗？'),
     'innovation-refinement': ('与最近邻工作逐项对比新增知识', '换研究区之外新增了什么？'),
-    'research-paper-writing': ('以主张和图表串联全文，最后写摘要', '摘要每个数字能回到分析输出吗？'),
+    'research-paper-writing': ('先按第 1–12 步核对核心发现、方法与结果、段落任务和图序，再按第 13–15 步写主题句、结句和支撑句，最后写摘要',
+                               '逐条反查解释和结果，有没有遗漏反例或超出验证范围的结论？'),
     'review-paper-writing': ('按证据强度综合冲突和空白', '异质性是否使合并结论失效？'),
     'methodology-paper': ('交付算法、复杂度、消融和失败案例', '等算力比较还有优势吗？'),
     'short-communication': ('围绕单一发现保留最小复现信息', '删减是否遮蔽了关键限制？'),
@@ -169,6 +207,20 @@ GUIDANCE = {
 }
 
 
+WRITING_GUIDANCE = {
+    'method': ('按作者材料应用 15 步写作法。先核对主张与证据，未要求正文时交论证提纲',
+               '现有材料能支持哪一步，哪些论断仍待核实？'),
+    'outline': ('只交第 1–12 步的主张、证据表、CARS、质疑与回应、段落任务和图序，不写正文。无结果时交研究计划与待证问题',
+                '哪些目的没有对应结果，哪些解释缺证或超出时空范围？'),
+    'check': ('按指定范围核对证据表，列原句位置、证据缺口、可写范围与补证动作，不改写正文',
+              '从方法到结果、从解释回到原始输出都能逐项追溯吗？'),
+    'section': ('只处理指定内容，先查证据与推断边界，按需写主题句、结句和支撑句',
+                '指定内容的每个数字和判断都能回到原始材料吗？'),
+    'polish': ('保留原有结构和原意，先标出缺证表述，再润色约定内容',
+               '修订是否改变了数值、因果语气或适用范围？'),
+}
+
+
 def brief(state):
     if not state.get('supervised'):
         return None
@@ -182,6 +234,14 @@ def brief(state):
     if state['status'] == 'active':
         skill = state['steps'][state['index']]
         task, challenge = GUIDANCE[skill]
+        if skill == 'research-paper-writing':
+            card['guide'] = 'research-paper-writing/references/fifteen-steps.md'
+            intent = parse_scope(state['goal'])[0]
+            if state.get('scoped'):
+                scope = writing_scope(intent, state['goal']) or 'section'
+                task, challenge = WRITING_GUIDANCE[scope]
+            elif re.search(POLISH, intent, re.I) and not re.search(WHOLE_PAPER, intent, re.I):
+                task, challenge = WRITING_GUIDANCE['polish']
         card.update(skill=skill, task=task, challenge=challenge)
     elif state['status'] != 'done':
         last = state['history'][-1]
@@ -200,7 +260,12 @@ def plan(goal, material='auto', limit=3):
     if re.search(r'(?<![a-z])SCI(?:E)?(?![a-z])', positive, re.I):
         mode = 'TOP SCI'
     context = [k for k in TRIGGERS if k in DOMAINS and re.search(TRIGGERS[k], positive, re.I)]
+    scope = writing_scope(intent, goal)
     hits = match_skills(intent)
+    # A writing technique is secondary to an explicit genre or review request.
+    if (scope or re.search(FIFTEEN_STEPS, intent, re.I)) and not hits.intersection(
+            (*WRITERS, AUDIT, 'revision-letter', 'rejection-strategy')):
+        hits.add('research-paper-writing')
     excluded = set()
     for clause in re.findall(NEGATIVE, goal, re.I):
         excluded.update(match_skills(clause))
@@ -210,11 +275,12 @@ def plan(goal, material='auto', limit=3):
     writer = next((w for w in WRITERS if w in hits), None)
     mentor = bool(re.search('导师|supervisor|教授指导', positive, re.I))
     full = not narrow and bool(re.search('全流程|全生命周期|从选题到投稿|end.to.end', intent, re.I))
-    if mentor and not narrow and not re.search(SECTION, intent, re.I):
+    single_writing_task = writer == 'research-paper-writing' and scope is not None
+    if mentor and not narrow and not single_writing_task:
         full = (full or not hits - DOMAINS or bool(writer)
                 or bool(hits & {'revision-letter', 'rejection-strategy'}))
     requested = [k for k in LITERATURE + ANALYSIS if k in hits]
-    direct = narrow or bool(re.search(SECTION, intent, re.I) and not full)
+    direct = narrow or bool(single_writing_task and not full)
     steps = requested + [k for k in TRIGGERS if k in hits and k not in requested
                          and k not in DOMAINS and k not in DELIVERY]
     if direct:

@@ -37,7 +37,7 @@ dispatcher matches the input and routes to the appropriate component skill.
 
 | Category | Triggers |
 |----------|----------|
-| Paper writing | 写论文, 写综述, 写方法, 短通讯, 跨学科 |
+| Paper writing | 写论文, 15 步写作法, 论文提纲, 论文逻辑检查, 写综述, 写方法, 短通讯, 跨学科 |
 | Review & submission | 帮我看看, 回复审稿, 拒稿, 期刊模板, 调整格式 |
 | Literature workflow | 找文献, 筛选文献, 文献去重 |
 | Empirical research | 找科学问题, 实验设计, 合成真值, 获取数据, 定量分析, 因果推断, 分析结果, 结果验收, 提炼结论, 哲学思辨, 创新点 |
@@ -46,8 +46,12 @@ dispatcher matches the input and routes to the appropriate component skill.
 
 ## Two Input Paths
 
-- **Path A (topic-driven):** Input topic → Literature research → Framework design → Content drafting → Format adjustment
-- **Path B (material-driven):** Upload draft / reviewer comments → Analyze material → Improvement suggestions → Rewrite
+- **Path A (topic-driven)** — Topic → Literature and design → Analysis and evidence checks → Outline → Draft and review → Formatting
+- **Path B (material-driven)** — Inspect results, draft or reviews → Trace claims and gaps → Draft, diagnose or revise within scope
+
+The [15-step workflow](./research-paper-writing/references/fifteen-steps.md)
+runs inside `research-paper-writing`. Outline requests end at step 12. A
+structure check returns evidence gaps and locations without rewriting the draft.
 
 ## Component Skills (34)
 
