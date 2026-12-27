@@ -5,27 +5,29 @@ license: CC BY-NC-SA 4.0
 metadata:
   version: 3.0.0
   created: 2026-03-05
-  last_reviewed: 2026-06-14
+  last_reviewed: 2026-12-27
 ---
 
 # Literature Search Loop Skill
 
-This skill provides automated literature search capabilities using web search in loop. It enables batch keyword searching, multi-database polling, and systematic result collection.
+> 开始前读取[本项规则](./rules.md)，交付前逐项核对并记录依据。缺证暂停，单项不扩展。论文、返修或续做遵循[总流程](../AGENT.md#paper-loop)。
+
+Use [the search adapter](references/implementation.md) for authorized public queries. The bundled provider covers Crossref. Other sources require an authorized host connector or a local export. Record coverage separately for each source.
 
 ---
 
-## Part 1: Overview
+## Overview
 
-### 1.1 What is Literature Search Loop?
+### What is Literature Search Loop?
 
 Literature Search Loop is an automated workflow that:
 - Iterates through multiple keywords
 - Searches across multiple databases
 - Collects results systematically
-- Avoids rate limiting
+- Respects source-specific rate limits
 - Deduplicates results
 
-### 1.2 When to Use This Skill
+### When to Use This Skill
 
 - User needs to search for multiple keywords
 - User wants to search across multiple databases
@@ -34,15 +36,15 @@ Literature Search Loop is an automated workflow that:
 
 ---
 
-## Part 2: Core Workflow
+## Core Workflow
 
-### 2.1 Basic Flow
+### Basic Flow
 
 ```
 [Input: Keywords] → [Search Loop] → [Collect Results] → [Deduplicate] → [Output: Paper List]
 ```
 
-### 2.2 Step-by-Step Process
+### Step-by-Step Process
 
 **Step 1: Prepare Keywords**
 ```
@@ -88,9 +90,9 @@ For each keyword combination:
 
 > **Python Implementation** — see [`references/implementation.md`](references/implementation.md).
 
-## Part 4: Search Strategies
+## Search Strategies
 
-### 4.1 Keyword Expansion
+### Keyword Expansion
 
 **Technique 1: Synonym Expansion**
 ```
@@ -125,7 +127,7 @@ Applications:
 - change detection
 ```
 
-### 4.2 Search Query Construction
+### Search Query Construction
 
 **Basic Query:**
 ```
@@ -159,47 +161,13 @@ TITLE-ABS-KEY("urban heat island") AND TITLE-ABS-KEY(remote sensing)
 
 ---
 
-## Part 5: Rate Limiting and Ethics
+## Rate Limiting and Ethics
 
-### 5.1 Delay Settings
+遵守来源的访问限制与授权。按顺序检索，使用[规则](./rules.md)规定的间隔和数量上限。检索失败时记录错误并暂停。仅成功的空响应可记零命中。
 
-| Database | Recommended Delay | Max Requests/Day |
-|----------|------------------|------------------|
-| Google Scholar | 5-10 seconds | ~100 |
-| Web of Science | 3-5 seconds | ~200 |
-| Scopus | 3-5 seconds | ~200 |
-| Semantic Scholar | 2-3 seconds | ~500 |
+## Search Templates
 
-### 5.2 Best Practices
-
-1. **Respect Terms of Service**
-   - Follow robots.txt where applicable
-   - Don't overload servers
-   - Use official APIs when available
-
-2. **Implement Delays**
-   - Always add delay between searches
-   - Use exponential backoff on errors
-   - Cache results to avoid re-searching
-
-3. **Error Handling**
-   ```python
-   def search_with_retry(keyword, max_retries=3):
-       for attempt in range(max_retries):
-           try:
-               return search(keyword)
-           except RateLimitError:
-               wait_time = 2 ** attempt  # exponential backoff
-               print(f"Rate limited, waiting {wait_time}s")
-               time.sleep(wait_time)
-       return []
-   ```
-
----
-
-## Part 6: Search Templates
-
-### 6.1 Geospatial Domain Templates
+### Geospatial Domain Templates
 
 **Template 1: Urban Heat Island**
 ```
@@ -243,66 +211,13 @@ Databases:
 - IEEE Xplore
 ```
 
-### 6.2 Custom Search Configuration
+### 配置和输出
 
-```python
-# Example: Custom search configuration
-config = {
-    'keywords': [
-        'primary': ['urban heat island', 'thermal environment'],
-        'secondary': ['remote sensing', 'satellite'],
-        'filters': ['2020-2024', 'peer-reviewed']
-    ],
-    'databases': ['google_scholar', 'wos', 'scopus'],
-    'delay': 5,  # seconds
-    'max_results': 100,
-    'deduplicate': True
-}
-```
+使用[检索实现](references/implementation.md)与[配置](../literature-workflow/references/example.json)。保留来源、检索时间、关键词、原始记录及各批次上限。区分查询失败、结果被截断与零命中。
 
----
+## Workflow Integration
 
-## Part 7: Output Format
-
-### 7.1 JSON Output
-
-```json
-{
-  "search_metadata": {
-    "search_date": "2025-03-04T10:30:00",
-    "total_keywords": 10,
-    "total_results": 150,
-    "unique_results": 120
-  },
-  "results": [
-    {
-      "id": 1,
-      "title": "Urban heat island effect analysis using Landsat data",
-      "authors": ["Zhang, S.", "Li, W."],
-      "year": 2023,
-      "journal": "Remote Sensing",
-      "url": "https://doi.org/10.3390/rsxxxxx",
-      "abstract": "...",
-      "keywords_matched": ["urban heat island", "Landsat"],
-      "database": "google_scholar",
-      "citations": 25
-    }
-  ]
-}
-```
-
-### 7.2 CSV Output
-
-```csv
-title,authors,year,journal,url,keywords_matched,database
-"Urban heat island...","Zhang S.; Li W.",2023,Remote Sensing,https://...,"urban heat island; Landsat",google_scholar
-```
-
----
-
-## Part 8: Workflow Integration
-
-### 8.1 Full Literature Search Workflow
+### Full Literature Search Workflow
 
 ```
 1. Define Research Topic
@@ -336,7 +251,7 @@ title,authors,year,journal,url,keywords_matched,database
    └── BibTeX format
 ```
 
-### 8.2 Integration with Other Skills
+### Integration with Other Skills
 
 This skill integrates with:
 - **research-question-design**: Generate keywords from research gap
@@ -347,6 +262,3 @@ This skill integrates with:
 
 
 > **Search Examples** — see [`references/examples.md`](references/examples.md).
-
-
-*Detailed implementations, examples, and journal specs live in `references/`.*

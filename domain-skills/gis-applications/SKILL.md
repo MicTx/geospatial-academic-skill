@@ -10,6 +10,8 @@ metadata:
 
 # GIS Application Research Paper Writing Skill
 
+> 开始前读取[本项规则](./rules.md)，交付前逐项核对并记录依据。缺证暂停，单项不扩展。论文、返修或续做遵循[总流程](../../AGENT.md#paper-loop)。
+
 This skill provides specialized guidance for writing research papers in GIS domain, focusing on spatial analysis, spatial modeling, and GIS applications.
 
 ---

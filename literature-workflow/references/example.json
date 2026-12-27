@@ -1,0 +1,17 @@
+{
+  "research_topic": "Urban heat islands from remote sensing",
+  "keywords": {"primary": ["urban heat island satellite"]},
+  "search": {"databases": ["crossref"], "delay": 5, "max_results": 20},
+  "deduplication": {"title_threshold": 0.85},
+  "screening": {
+    "inclusion": [
+      {"name": "topic", "keywords": ["urban heat island", "UHI"]},
+      {"name": "method", "keywords": ["remote sensing", "satellite", "Landsat"]},
+      {"name": "year", "type": "range", "field": "year", "min": 2015, "max": 2024}
+    ],
+    "exclusion": [
+      {"name": "publication type", "keywords": ["editorial", "review"], "fields": ["title"]}
+    ]
+  },
+  "export": {"formats": ["json", "csv", "bibtex", "ris"]}
+}

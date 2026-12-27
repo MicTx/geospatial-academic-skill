@@ -4,9 +4,11 @@ Geo-Academy · Geospatial research, academic writing and evidence-guided revisio
 
 [中文](./README.md) · [Latest release](https://github.com/MicTx/geospatial-academic-skill/releases/latest) · [Documentation](#documentation)
 
+**v3.5.0** adds itemized reviews, stale evidence checks and local literature screening. Use `show` to check the scope of an older task and `--dry-run` to preview an upgrade.
+
 ## Quick start
 
-Get the project with Git, then use Python 3 to preview a task that checks existing results.
+Get the project with Git, then use Python 3.9+ to preview a task that checks existing results.
 
 ```bash
 git clone https://github.com/MicTx/geospatial-academic-skill.git
@@ -18,15 +20,11 @@ The JSON output lists `acceptance-gate` as the current and only step. Use this r
 
 ## Installation
 
-**Codex CLI.** Run `sh install.sh --platform codex` in the cloned repository. Start a new session and invoke `$geo-academy` with your request. The installer recreates the destination. If you have local changes, use `--dry-run` to locate the destination and back them up first.
+Run `sh install.sh --platform codex --dry-run` from a separate checkout, then drop `--dry-run` to apply. Use `--platform claude-code` for Claude Code. Open a new session and invoke `$geo-academy` in Codex or `/geo-academy` in Claude Code.
 
-**Claude Code.** Use this command for a first installation.
+`--project` rejects targets that overlap user installations, including case aliases. `--all` skips a legacy universal symlink only when its primary installation is in the batch. `--path` selects an exact empty directory or an existing installation. Set `--platform` for a new custom destination. Path-only updates reuse the recorded platform and its rules. The first upgrade of a legacy project at a standard host path recognizes its project scope, so later `--project` updates work too. For an older receipt shared by multiple platform formats, specify the original platform once. Use a different directory to switch platforms.
 
-```bash
-git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skills/geo-academy
-```
-
-Start a new session and invoke `/geo-academy` with your request. For other hosts, run `sh install.sh --help` or point your agent at [SKILL.md](./SKILL.md).
+The installer backs up replaced files to a ZIP beside the target, rolls back failed writes and preserves unmanaged files and appended Markdown notes. The installer recognizes original v3.4.0 platform rules by their exact signatures. It checks calls against the modules that will be installed, including customized methods and constructors, and checks for shadowing packages even when no files need updating. Conflicts stop the update before any writes. The ZIP stores the pre-update snapshot. The adjacent `.previous` directory retains old files for delayed saves from open editors. During rollback the installer reports retained `*.interrupted` files for delayed writes to a displaced version. The target filesystem must support hard links. After an interrupted upgrade, keep `.geo-academy.pending`, `.geo-update-*` staging files, `.previous` and the ZIP. Retry the same command from the same source. The installer checks the recorded plan against the source, retained versions and target before resuming. Conflicts stop the update. Keep a separate Git clone for development. See `sh install.sh --help` for supported hosts.
 
 ## Example tasks
 
@@ -43,9 +41,15 @@ Start a new session and invoke `/geo-academy` with your request. For other hosts
 
 Supervisor mode records artifacts, author decisions, and reasons for rework. Reuse the existing state file to resume. The host agent runs the analysis and checks evidence. Authors confirm the research intent, authorship, and submission decisions.
 
+## Traceable workflows
+
+Start new tracked work with `--strict`. Use `--only acceptance-gate` to lock a single deliverable. The [supervisor protocol](./SUPERVISOR.md) covers per-rule checks, claim IDs, file dependencies and `recheck`. Generate a fresh checklist with `review` and submit the completed form with `pass` using the same evidence options. Changed inputs and new rounds invalidate old forms. While `needs_review` is active, only `show` and `recheck` are allowed. Rejected actions preserve the retry budget. For older records, `show` checks scope without writing changes. Excluded steps no longer run. If `scope_conflict` appears, keep the original record and start a new run within the confirmed scope.
+
+Use the [literature workflow](./literature-workflow/references/implementation-and-examples.md) with local JSON records. Network search requires explicit `--crossref`. Search failures stop the run. Inspect pending records and source coverage before synthesis.
+
 ## From results to a draft
 
-Starting with v3.4.0, original research articles use [Drake and Han’s 15 steps (2025)](https://doi.org/10.1371/journal.pcbi.1013505). Steps 1–12 establish the argument and order the figures. Steps 13–15 add topic sentences, closing sentences and supporting evidence, in that order. A topic alone yields a plan and open questions. The [two-city example](./research-paper-writing/references/paragraph-templates.md) shows how to handle a reversal in model ranking.
+Starting with v3.4.0, original research articles use [Drake and Han’s 15 steps (2025)](https://doi.org/10.1371/journal.pcbi.1013505). Steps 1–12 establish the argument and order the figures. Steps 13–15 add topic sentences, closing sentences and supporting evidence, in that order. A topic alone yields a plan and open questions. The [two-city example](./research-paper-writing/references/fifteen-steps.md) shows how to handle a reversal in model ranking.
 
 > /geo-academy Supervisor, results available. Draft an SCI research paper on urban heat using the 15-step writing method. State one central finding and match each objective to the methods and results. Use CARS for the introduction, address competing explanations in the discussion, and plan paragraphs and figures before drafting. Flag unsupported claims and preserve conflicting results. Never invent data, tests or sources.
 
@@ -64,9 +68,11 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 python3 -B scripts/run_evals.py
 ```
 
+The evaluator checks the catalog once and replays four CLI contracts. Use `--case case-4 --output /path/to/answer.md` for a response. The [manual rubrics](./evals/geo-academy.eval.md) still require academic review.
+
 ## License
 
-Skill content and documentation use [CC BY-NC-SA 4.0](./LICENSE). Software uses [PolyForm Noncommercial 1.0.0](./LICENSE-CODE). Commercial use requires separate written authorization. The original agent-skill-creator templates retain their [MIT notice](./NOTICE-MIT).
+Skill content and documentation use [CC BY-NC-SA 4.0](./LICENSE). Software uses [PolyForm Noncommercial 1.0.0](./LICENSE-CODE). Commercial use requires separate written authorization. The original agent-skill-creator templates retain their [MIT notice](./NOTICE-MIT). The bundled parser core from commonmark 0.9.2 retains its [BSD 3-Clause license](./scripts/_commonmark/LICENSE).
 
 ## Citation and acknowledgments
 
@@ -74,7 +80,7 @@ Skill content and documentation use [CC BY-NC-SA 4.0](./LICENSE). Software uses 
 @software{geospatial-academic-skill,
   title = {Geospatial Academic Writing Skills},
   author = {Geospatial Academic Writing Team},
-  version = {3.4.0},
+  version = {3.5.0},
   year = {2026},
   url = {https://github.com/MicTx/geospatial-academic-skill},
   license = {CC BY-NC-SA 4.0}

@@ -1,5 +1,12 @@
 # Quantitative Methods Rules
 
+## Verification
+
+- [ ] Check sampling units, assumptions, spatial and temporal dependence.
+- [ ] Verify the model, baseline, diagnostics and holdout against reproducible inputs.
+- [ ] Trace effect sizes, uncertainty and any corrections to actual output.
+- [ ] Record limits on interpretation, including the supported scope of transfer.
+
 ## Test Selection Rules
 
 ### Must Check Before Analysis

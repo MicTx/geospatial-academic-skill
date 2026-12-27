@@ -5,13 +5,13 @@ activation: /geo-academy
 license: CC BY-NC-SA 4.0
 metadata:
   author: Geospatial Academic Writing Team
-  version: 3.4.0
+  version: 3.5.0
   created: 2026-03-05
   last_reviewed: 2026-12-27
   review_interval_days: 90
 provenance:
   maintainer: Geospatial Academic Writing Team
-  version: 3.4.0
+  version: 3.5.0
   created: 2026-03-05
   source_references:
     - https://github.com/MicTx/geospatial-academic-skill
@@ -25,13 +25,13 @@ provenance:
 
 ## 论文全流程与 Loop
 
-新建多阶段论文、返修或明确要求导师指导时，先读[导师协作协议](./SUPERVISOR.md)，给脚本目标加前缀「导师」，保留作者限制。续做沿用原状态。单项任务不自动扩展。
+新建多阶段论文、返修或明确要求导师指导时，先读[导师协作协议](./SUPERVISOR.md)，给脚本目标加前缀「导师」，保留作者限制。新建跟踪任务用 `--strict`，续做沿用原状态。单项任务用 `--only` 限定技能。
 
 试用「/geo-academy 导师，已有城市热岛结果，带我写 SCI 论文」或「/geo-academy 导师，中文核心，城市绿地系统综述全流程」。
 
 输入「/geo-academy 遥感城市热岛系统综述，中文核心，全流程 loop」或「已有审稿意见，逐条返修并复核」。
 按[论文路由与验收](./AGENT.md#paper-loop)先识别交付物和已有材料，再调用 [paper_loop.py](./scripts/paper_loop.py)。
-多步任务、返工和续做优先遵循该协议，以下关键词表只辅助识别。单项请求只做指定工作。
+多步任务、返工和续做优先遵循该协议，触发词只辅助识别。单项请求只做指定工作。
 
 ## 核心特色
 
@@ -44,73 +44,9 @@ provenance:
 
 ---
 
-## 触发词表
+## 选择任务
 
-### 论文写作
-
-| 触发词 | 功能 |
-|--------|------|
-| "写论文"、"15 步写作法" | 实证研究先核对主张、证据和图序，再按[15 步写作法](./research-paper-writing/references/fifteen-steps.md)成稿 |
-| "论文提纲"、"论文逻辑检查" | 只交第 1–12 步提纲，或按现稿定位证据缺口 |
-| "写综述" | 生成综述论文 |
-| "写方法" | 生成方法论文 |
-| "短通讯" | 生成短通讯/Letter |
-| "跨学科" | 跨学科写作 |
-
-### 审稿与投稿
-
-| 触发词 | 功能 |
-|--------|------|
-| "帮我看看" | 分析论文/审稿意见 |
-| "回复审稿" | 生成审稿回复信 |
-| "拒稿" | 处理拒稿/申诉/转投 |
-| "期刊模板" | 期刊格式模板 |
-| "调整格式" | 按期刊格式排版 |
-
-### 文献工作流
-
-| 触发词 | 功能 |
-|--------|------|
-| "找文献" | 启动文献调研 |
-| "筛选文献" | 筛选和管理文献 |
-| "文献去重" | 文献去重 |
-
-### 实证研究
-
-| 触发词 | 功能 |
-|--------|------|
-| "找科学问题" | 科学问题设计 |
-| "实验设计" | 实验设计与方法论 |
-| "合成真值" | 用预设真值和故障检验定量流程，见 [planted-truth](./planted-truth/SKILL.md) |
-| "获取数据" | 数据获取与处理 |
-| "定量分析" | 定量分析方法选择 |
-| "因果推断" | 因果关系探索 |
-| "分析结果" | 结果分析范式 |
-| "结果验收" | 核对留出、独立参照和量化判据，见 [acceptance-gate](./acceptance-gate/SKILL.md) |
-| "提炼结论" | 结论抽象与贡献 |
-| "哲学思辨" | 哲学思辨与外延 |
-| "创新点" | 创新点凝练 |
-
-### 工具与分析
-
-| 触发词 | 功能 |
-|--------|------|
-| "空间分析" | GIS时空分析与建模 |
-| "工具" | 代码/工具集成 |
-| "画图" | 生成图表/可视化 |
-| "导出" | 导出文献/BibTeX |
-| "研究问题" | 研究问题设计 |
-
-### 领域咨询
-
-| 触发词 | 功能 |
-|--------|------|
-| "遥感" | 遥感领域咨询 |
-| "GIS" | GIS应用咨询 |
-| "城市规划" | 城市规划咨询 |
-| "空间分析写作" | 空间分析论文写作咨询 |
-
----
+使用[统一触发词表](./AGENT.md#route-catalog)。先核对已有材料、交付物与禁止动作。实证论文按[15 步写作法](./research-paper-writing/references/fifteen-steps.md)执行，提纲止于第 12 步。只查逻辑时定位缺口。直接调用子技能也要读本项规则并检查证据。
 
 ## 两条输入路径
 
@@ -176,9 +112,13 @@ geospatial-academic-skill/
 
 ## 安装
 
+在独立源码目录预览并安装。Codex 用户将下面的 `claude-code` 换成 `codex`。升级和恢复步骤见 [README](./README.md)。
+
 ```bash
-# 克隆到 Claude Code skills 目录
-git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skills/geo-academy
+git clone https://github.com/MicTx/geospatial-academic-skill.git
+cd geospatial-academic-skill
+sh install.sh --platform claude-code --dry-run
+sh install.sh --platform claude-code
 ```
 
 ---
@@ -205,7 +145,7 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 
 ## 版本
 
-当前版本：3.4.0
+当前版本：3.5.0
 
 | 版本 | 更新 |
 |------|------|
@@ -216,3 +156,4 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 | 3.2 | 导师协作、作者决策与过期证据复核 |
 | 3.3 | 合成真值对照、时空留出与定量结果验收 |
 | 3.4 | 实证论文 15 步写作法，支持单独列提纲、核查论证或修改指定章节 |
+| 3.5 | 严格证据验收与旧任务复核、可重放的文献筛选、保留定制的增量升级 |

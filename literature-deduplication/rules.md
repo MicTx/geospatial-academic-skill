@@ -2,6 +2,8 @@
 
 ## 质量标准
 
+以下顺序用于寻找候选。自动合并条件见[去重实现](./references/implementation-and-matching.md)，只有模糊匹配时保留双方待核。
+
 ### 匹配阈值标准
 
 | 匹配方法 | 阈值要求 | 优先级 |
@@ -46,7 +48,7 @@
 ### 去重前检查
 
 - [ ] 标准化DOI格式（小写、去除前缀）
-- [ ] 标准化标题（去除标点、转小写）
+- [ ] 仅用忽略标点和大小写的标题寻找候选，合并前核对原题名、摘要及筛选字段中的符号、数值和单位
 - [ ] 准备匹配方法优先级
 - [ ] 设置阈值参数
 
@@ -59,7 +61,7 @@
 
 ### 去重后检查
 
-- [ ] 验证去重率在合理范围（10-30%）
+- [ ] 核对原始数量、合并数量和保留数量，调查异常变化
 - [ ] 抽查去重结果准确性
 - [ ] 检查被删除文献是否真的重复
 - [ ] 生成去重报告
@@ -68,22 +70,22 @@
 
 ## 输出格式规范
 
-### 去重报告格式
+### 工作流去重报告节选
 
 ```json
 {
-  "deduplication_report": {
-    "original_count": 500,
-    "unique_count": 420,
-    "duplicate_count": 80,
-    "deduplication_rate": 0.16,
-    "method_used": "smart",
+  "deduplication": {
+    "original_count": 3,
+    "unique_count": 2,
+    "duplicate_count": 1,
+    "kept_indices": [1, 2],
+    "review_pairs": [[1, 2]],
     "duplicate_groups": [
       {
-        "group_id": 1,
-        "representative": "paper_id_1",
-        "duplicates": ["paper_id_2", "paper_id_3"],
-        "match_type": "doi"
+        "representative": 1,
+        "duplicates": [0],
+        "matches": ["doi"],
+        "field_sources": {"abstract": 0}
       }
     ]
   }
@@ -95,6 +97,8 @@
 ## 特殊处理
 
 ### 版本检测
+
+冲突项先分别保留待核。下表仅适用于人工核实版本关系并确认研究方案允许选用单一版本之后。
 
 | 类型 | 处理策略 |
 |------|----------|

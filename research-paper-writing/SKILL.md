@@ -10,6 +10,8 @@ metadata:
 
 # Geospatial Domain Research Paper Writing Skill
 
+> 开始前读取[本项规则](./rules.md)，交付前逐项核对并记录依据。缺证暂停，单项不扩展。论文、返修或续做遵循[总流程](../AGENT.md#paper-loop)。
+
 This skill provides a complete atomic workflow for designing, writing, and polishing research articles in the geospatial domain (GIS, remote sensing, spatial analysis, urban planning).
 
 ## When to Invoke This Skill

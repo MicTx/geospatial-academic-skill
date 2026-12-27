@@ -47,8 +47,10 @@ def lint(path: Path) -> list[str]:
 
     tops = [int(re.match(r"## (\d+)\.", l).group(1))
             for l in lines if re.match(r"## \d+\.", l)]
-    if tops:
-        expected = list(range(tops[0], tops[0] + len(tops)))
+    if not tops:
+        problems.append("no numbered sections")
+    else:
+        expected = list(range(len(tops)))
         if tops != expected:
             problems.append(
                 f"top-level sections not sequential: {tops} (expected {expected})"

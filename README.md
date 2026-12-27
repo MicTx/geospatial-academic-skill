@@ -4,9 +4,11 @@ Geo-Academy 是面向地学与地理空间研究的 AI 技能包，协助实验�
 
 [English](./README_EN.md) · [最新发布](https://github.com/MicTx/geospatial-academic-skill/releases/latest) · [文档](#文档)
 
+**v3.5.0** 支持逐项验收、证据过期复核和本地文献初筛。旧任务先用 `show` 核对范围，升级前用 `--dry-run` 检查本机定制。
+
 ## 快速上手
 
-用 Git 获取项目，再用 Python 3 预览一个只做结果验收的任务。
+用 Git 获取项目，再用 Python 3.9+ 预览一个只做结果验收的任务。
 
 ```bash
 git clone https://github.com/MicTx/geospatial-academic-skill.git
@@ -18,15 +20,11 @@ python3 scripts/paper_loop.py - plan '已有结果，只做结果验收'
 
 ## 安装
 
-**Codex CLI**。在刚克隆的仓库中运行 `sh install.sh --platform codex`，新开会话后用 `$geo-academy` 加任务描述。安装器会重建目标目录，已有本地定制时可先用 `--dry-run` 查看路径并备份。
+在独立源码目录先运行 `sh install.sh --platform codex --dry-run`，去掉 `--dry-run` 后执行更新。Claude Code 使用 `--platform claude-code`。新开会话后，Codex 用 `$geo-academy`，Claude Code 用 `/geo-academy`。
 
-**Claude Code**。首次安装使用以下命令。
+`--project` 仅安装到当前项目，与用户级安装目录重合时拒绝写入，包括同一目录的大小写别名。`--all` 只会跳过已指向同批主安装的旧版通用软链接。`--path` 指向确切的空目录或已有安装。首次使用自定义目录时指定 `--platform`，升级时只传 `--path` 即可沿用回执中的平台和规则文件。首次用 `--path` 升级标准项目目录时会识别项目范围，之后可继续用 `--project`。若旧回执无法区分共用规则格式的平台，首次升级须指定原平台。改用其他平台请使用另一个目录。
 
-```bash
-git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skills/geo-academy
-```
-
-新开会话后用 `/geo-academy` 加任务描述。其他宿主可运行 `sh install.sh --help` 查看安装选项，或让 Agent 直接读取 [SKILL.md](./SKILL.md)。
+安装器在目标旁备份将被替换的文件，写入失败自动回滚。非托管文件和能识别的 Markdown 末尾增补会保留，本地与上游修改冲突时在写入前停止。无安装回执的 v3.4.0 平台规则按原版文件签名识别。安装器在写入前静态核对保留的定制模块与新版调用是否兼容，即使没有文件需要替换也检查类方法、构造函数和同名包遮蔽。目标旁的 ZIP 保存升级前快照，同名 `.previous` 目录保留原文件。如果编辑器在升级后才写回旧文件，请在该目录查找对应的 `*.previous`。若发生回滚，安装器会列出保留的 `*.interrupted` 文件，可找回写入临时版本的内容。目标卷需支持硬链接。升级进程中断时，保留 `.geo-academy.pending`、`.geo-update-*`、`.previous` 目录与 ZIP 备份，用同一份源码重跑原命令。安装器会核对中断记录、备份与当前文件再续装。若文件发生冲突，会停止并报告路径。源码仓库与安装目录分开。其他平台见 `sh install.sh --help`。
 
 ## 任务示例
 
@@ -42,6 +40,12 @@ git clone https://github.com/MicTx/geospatial-academic-skill.git ~/.claude/skill
 **合成真值对照**用于检查分析流程能否找回已知变化并识别错误输入。**结果验收**用于检查独立参照、时空留出和误差是否支持研究主张。两项规程都可单独使用，也可在多步研究中随实验设计、分析和写作执行。[合成真值](./planted-truth/SKILL.md) · [结果验收](./acceptance-gate/SKILL.md)
 
 多阶段稿件可用「导师」模式记录产物、作者决策和返工原因，续做时沿用原状态文件。宿主 Agent 执行分析和核对证据，作者确认研究意图、署名与投稿决定。
+
+## 可追溯任务
+
+新建跟踪任务使用 `--strict`，单项可用 `--only acceptance-gate` 等显式限定。[导师协议](./SUPERVISOR.md)说明逐项检查、主张编号、依赖文件登记和 `recheck`。先用 `review` 生成本轮清单，再将填写好的清单交给 `pass`。`needs_review` 期间只允许 `show` 和 `recheck`，其他操作不会消耗额度。输入或轮次变化会使旧表失效。旧任务的 `show` 只读核对原有范围。明确排除的步骤不会继续执行。遇到 `scope_conflict` 时保留历史，按确认范围重新建项。
+
+[文献流程](./literature-workflow/references/implementation-and-examples.md)支持本地 JSON 题录。联网检索须显式使用 `--crossref`，失败会停止。综合证据前须核查待核项与检索覆盖范围。
 
 ## 从结果到初稿
 
@@ -64,9 +68,11 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 python3 -B scripts/run_evals.py
 ```
 
+评估会检查一次目录并回放四个真实输入。追加 `--case case-4 --output /path/to/answer.md` 可检验指定产物的结构。学术含义和引文真实性仍须按[评审表](./evals/geo-academy.eval.md)复核。
+
 ## 使用许可
 
-技能说明和文档采用 [CC BY-NC-SA 4.0](./LICENSE)，代码采用 [PolyForm Noncommercial 1.0.0](./LICENSE-CODE)。商业使用须另行取得书面授权。来自 agent-skill-creator 的原始模板部分保留 [MIT 声明](./NOTICE-MIT)。
+技能说明和文档采用 [CC BY-NC-SA 4.0](./LICENSE)，代码采用 [PolyForm Noncommercial 1.0.0](./LICENSE-CODE)。商业使用须另行取得书面授权。来自 agent-skill-creator 的原始模板部分保留 [MIT 声明](./NOTICE-MIT)。离线随包提供的 commonmark 0.9.2 解析器核心保留 [BSD 三条款许可证](./scripts/_commonmark/LICENSE)。
 
 ## 引用与致谢
 
@@ -74,7 +80,7 @@ python3 -B scripts/run_evals.py
 @software{geospatial-academic-skill,
   title = {Geospatial Academic Writing Skills},
   author = {Geospatial Academic Writing Team},
-  version = {3.4.0},
+  version = {3.5.0},
   year = {2026},
   url = {https://github.com/MicTx/geospatial-academic-skill},
   license = {CC BY-NC-SA 4.0}

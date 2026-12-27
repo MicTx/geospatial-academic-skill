@@ -4,48 +4,9 @@
 
 ## Part 5: Common Utility Scripts
 
-### 5.1 Landsat Data Download
+### 5.1 Data access and preprocessing
 
-```python
-import requests
-from sentinelsat import SentinelAPI, GeoJSON
-
-# For Sentinel data
-api = SentinelAPI('username', 'password')
-
-footprint = GeoJSON.to_geojson(footprint_geojson)
-products = api.query(footprint,
-                     date=('20200101', '20201231'),
-                     platformname='Sentinel-2',
-                     cloudcoverpercentage=(0, 30))
-
-api.download_all(products, directory_path='./data/')
-```
-
-### 5.2 Image Preprocessing Pipeline
-
-```python
-import rioxarray
-import xarray as xr
-from osgeo import gdal
-
-def preprocess_landsat(input_path, output_path):
-    """Preprocess Landsat data"""
-    
-    # Open dataset
-    ds = gdal.Open(input_path)
-    
-    # Radiometric calibration
-    # ... (implement calibration)
-    
-    # Atmospheric correction
-    # ... (implement correction using 6S or Sen2Cor)
-    
-    # Save
-    ds = None  # Close
-    
-    return output_path
-```
+Use the authorized catalog connector for the named sensor. Keep authentication in the provider. Record the product IDs, processing level, dates and coverage. Validate input and output CRS, extent, masks and units against the requested product. Record actual calibration steps and verify the output can be reopened before reporting completion.
 
 ### 5.3 Feature Extraction
 
